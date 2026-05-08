@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "embercore": {
+      "command": "embercore-mcp",
+      "env": {
+        "EMBERCORE_PROVIDER": "anthropic",
+        "ANTHROPIC_API_KEY": "your-key-here"
+      }
+    }
+  }
+}

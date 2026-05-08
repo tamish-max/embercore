@@ -1,0 +1,13 @@
+name: embercore
+description: Open-source AI marketing agent toolkit with plan-first workflow, human checkpoints, and BYOK support
+version: 0.2.0
+author: tamish-max
+repository: https://github.com/embercore-labs/embercore
+license: MIT
+runtime: go
+startCommand:
+  type: stdio
+  command: go
+  args: ["run", "./cmd/embercore-mcp"]
+  env:
+    EMBERCORE_PROVIDER: "${EMBERCORE_PROVIDER}"

@@ -1,0 +1,22 @@
+{
+  "name": "embercore",
+  "version": "0.2.0",
+  "description": "AI marketing agent toolkit with plan-first workflow",
+  "repository": "https://github.com/embercore-labs/embercore",
+  "license": "MIT",
+  "transport": "stdio",
+  "command": "embercore-mcp",
+  "tools": [
+    { "name": "embercore_plan", "description": "Generate a marketing plan from a brief" },
+    { "name": "embercore_run", "description": "Execute a marketing plan" },
+    { "name": "embercore_copy", "description": "Generate marketing copy" },
+    { "name": "embercore_build", "description": "Assemble content into deliverables" },
+    { "name": "embercore_status", "description": "Check plan/run status" },
+    { "name": "embercore_refine", "description": "Refine existing copy with feedback" }
+  ],
+  "env": {
+    "EMBERCORE_PROVIDER": "Provider name (anthropic or openai)",
+    "ANTHROPIC_API_KEY": "Anthropic API key (if using Anthropic)",
+    "OPENAI_API_KEY": "OpenAI API key (if using OpenAI)"
+  }
+}
