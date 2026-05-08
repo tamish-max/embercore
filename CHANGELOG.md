@@ -7,7 +7,52 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ## [Unreleased]
 
-_Nothing yet._
+### Added
+
+- **Phase 1 — Core Loop (complete)**
+  - **Athena** planner agent — generates structured YAML plans from product briefs with checkpoint ordering, dependency graphs, and agent assignments
+  - **Hermes** execution engine — topological step execution with checkpoint gating, pause/resume, and error recovery
+  - **Hestia** persistence agent — SQLite (WAL mode) storage for plans, runs, checkpoints, and artifacts; pure-Go driver (no CGo)
+  - **Apollo** copy & creative agent — landing pages, email sequences, social posts, ad variants tuned to brand positioning
+  - **Hephaestus** builder agent — assembles final deliverables (MDX, HTML) from stage outputs with deterministic fallback templates
+  - CLI commands: `embercore plan`, `embercore run`, `embercore resume`, `embercore status`
+  - First-class Anthropic + OpenAI provider adapters (BYOK)
+  - End-to-end smoke tests with golden fixture plans (`newsletter.yaml`, `launch-campaign.yaml`)
+  - MCP server with stdio and streamable HTTP transports; 8 tools exposed (`run_workflow`, `pm_plan`, `run_research`, `run_brand`, `run_ux`, `run_gtm`, `request_approval`, `assemble_plan`)
+
+- **Phase 2 — Marketing Workflows (in progress)**
+  - **Web dashboard** (`apps/web`) — Next.js 16 + React 19 + Tailwind CSS 4
+    - Dashboard home with stats, active plans, recent activity, and agent status
+    - Plan browser with status badges and progress bars
+    - Plan detail view with interactive pipeline graph, step inspector, and checkpoint history
+    - Agent directory with status indicators
+    - Interactive pipeline runner (`/app/plan`) with SSE streaming, checkpoint review, and approve/iterate controls
+    - Setup page for BYOK key management (localStorage only)
+    - API routes: `/api/run` (SSE), `/api/brief`, `/api/checkpoint`, `/api/artifact`
+    - Mobile-responsive sidebar navigation
+    - Global error boundary with recovery
+
+- **Documentation**
+  - Full architecture guide (`docs/architecture.md`) with data flow diagrams, schema reference, and design decisions
+  - Agent reference (`docs/agents.md`) with Go API docs for all five agents
+  - Getting started guide (`docs/quickstart.md`) covering CLI, web app, and MCP setup
+  - MCP integration guide (`docs/mcp.md`) with client configs for Claude Desktop, Cursor, VS Code, Windsurf
+  - Contributing guide (`docs/contributing.md`) with development workflow
+  - Glossary (`docs/glossary.md`)
+  - 8 Architecture Decision Records (ADRs) in `docs/decisions/`
+
+### Changed
+
+- Rebranded internal references from `helard`/`herald` to Embercore throughout web app
+- Updated agent statuses: Apollo and Hephaestus now active (previously "coming soon")
+- Renamed web app package from `helard-sketch` to `@embercore/web`
+
+### Fixed
+
+- Next.js build failure caused by `error.tsx` → renamed to `global-error.tsx` with proper `<html>/<body>` wrapper per App Router convention
+- Removed unused `StatusBadge` duplicate component in plan detail page
+- Added missing `rel="noopener noreferrer"` on external links
+- Removed `examples/*` from `pnpm-workspace.yaml` (no `package.json` files in examples)
 
 ---
 

@@ -353,7 +353,7 @@ export default function PlanPage() {
       <header className="mb-10 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="h-6 w-6 rounded-full bg-ink" />
-          <span className="text-[15px] tracking-tight font-medium">helard</span>
+          <span className="text-[15px] tracking-tight font-medium">embercore</span>
           <span className="meta ml-2">plan</span>
         </div>
         <div className="flex items-center gap-3">
@@ -375,7 +375,7 @@ export default function PlanPage() {
         <section className="card mb-10" aria-labelledby="brief-h">
           <p className="meta mb-3">Step 01 · Brief</p>
           <h2 id="brief-h" className="text-[26px] tracking-tight mb-4 font-medium">
-            Tell helard what you built.
+            Tell Embercore what you built.
           </h2>
           <textarea
             value={mem.brief}

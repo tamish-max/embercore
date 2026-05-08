@@ -75,7 +75,7 @@ export const agents: Agent[] = [
     role: 'Copywriter',
     description:
       'Generates marketing copy — landing pages, social posts, email sequences, ad variants — tuned to your positioning.',
-    status: 'coming-soon',
+    status: 'active',
   },
   {
     id: 'hephaestus',
@@ -84,7 +84,7 @@ export const agents: Agent[] = [
     role: 'Builder',
     description:
       'Creates visual assets, banners, and templates. Integrates with design tools to produce campaign-ready creatives.',
-    status: 'coming-soon',
+    status: 'active',
   },
 ];
 

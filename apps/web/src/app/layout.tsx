@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { AppShell } from '@/components/app-shell';
@@ -11,10 +11,13 @@ export const metadata: Metadata = {
   description: 'Local-first, BYOK marketing agents. Plan-first, checkpointed, MIT-licensed.',
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
 };
+
+// Force dynamic rendering — works around Next.js 16 workStore prerender bug
+export const dynamic = 'force-dynamic';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
