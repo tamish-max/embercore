@@ -24,7 +24,8 @@ func TestSanitizeFilename(t *testing.T) {
 	})
 
 	t.Run("rejects absolute path", func(t *testing.T) {
-		_, err := sanitizeFilename(`C:\Windows\System32\config`)
+		// Use a Unix-style absolute path so the test works on all platforms.
+		_, err := sanitizeFilename("/etc/passwd")
 		require.Error(t, err)
 		assert.Contains(t, err.Error(), "absolute")
 	})

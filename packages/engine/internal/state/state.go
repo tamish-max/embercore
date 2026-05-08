@@ -63,7 +63,8 @@ func cwd() string {
 // sanitizeFilename validates that filename does not escape the output directory.
 func sanitizeFilename(filename string) (string, error) {
 	cleaned := filepath.Clean(filename)
-	if filepath.IsAbs(cleaned) {
+	// Check for absolute paths (both Unix / and Windows C:\ style)
+	if filepath.IsAbs(cleaned) || (len(cleaned) >= 1 && cleaned[0] == '/') || (len(cleaned) >= 2 && cleaned[1] == ':') {
 		return "", fmt.Errorf("absolute paths are not allowed: %q", filename)
 	}
 	if strings.HasPrefix(cleaned, "..") || strings.Contains(cleaned, string(filepath.Separator)+"..") {
