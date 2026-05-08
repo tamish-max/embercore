@@ -1,6 +1,5 @@
 <div align="center">
-  <!-- Replace with assets/hero.png (1280×640). Until then, the alt text is the hook. -->
-  <img alt="embercore — the AI co-marketer that plans before it drafts" src="./assets/hero.png" width="100%" onerror="this.style.display='none'" />
+  <img alt="embercore logo" src="./assets/logo.png" width="200" />
 </div>
 
 <h1 align="center">embercore</h1>
@@ -34,10 +33,7 @@
   <a href="https://github.com/embercore-labs/embercore/discussions">Discuss</a>
 </p>
 
-<div align="center">
-  <!-- Demo GIF: brief → 5 stages → H1-H4 approvals → final plan. ~30-45s loop. -->
-  <img src="./assets/demo.gif" alt="embercore demo — plan generation with human checkpoints" width="80%" onerror="this.style.display='none'" />
-</div>
+<!-- Demo GIF will be added once Phase 1 ships -->
 
 ---
 
