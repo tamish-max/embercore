@@ -91,9 +91,9 @@ mv embercore-engine /usr/local/bin/        # macOS / Linux
   "mcpServers": {
     "embercore": {
       "command": "embercore-engine",
-      "env": { "ANTHROPIC_API_KEY": "sk-ant-..." }
-    }
-  }
+      "env": { "ANTHROPIC_API_KEY": "sk-ant-..." },
+    },
+  },
 }
 ```
 
@@ -127,13 +127,13 @@ State lives at `.embercore-state/` so a crashed run resumes from the last comple
 
 ## 🏛 The Agents (five Greek gods, one job each)
 
-| Agent | Greek archetype | Stage | Output |
-|---|---|---|---|
-| **Athena** | goddess of wisdom & strategic warfare | Research, ICP, competitive landscape | `01_research.md` |
-| **Apollo** | god of light, music, prophecy | Brand voice, positioning, messaging pillars | `02_brand_messaging.md` |
-| **Hestia** | goddess of hearth & home | Onboarding flow, screens, UX wireframes | `03_ux.md` |
-| **Hermes** _(aka herald)_ | messenger of the gods | Go-to-market: social, B2B outreach, channels | `04_go_to_market.md` |
-| **Hephaestus** | divine smith, master craftsman | Assembly of the final plan from all prior outputs | `final_product_plan.md` |
+| Agent                     | Greek archetype                       | Stage                                             | Output                  |
+| ------------------------- | ------------------------------------- | ------------------------------------------------- | ----------------------- |
+| **Athena**                | goddess of wisdom & strategic warfare | Research, ICP, competitive landscape              | `01_research.md`        |
+| **Apollo**                | god of light, music, prophecy         | Brand voice, positioning, messaging pillars       | `02_brand_messaging.md` |
+| **Hestia**                | goddess of hearth & home              | Onboarding flow, screens, UX wireframes           | `03_ux.md`              |
+| **Hermes** _(aka herald)_ | messenger of the gods                 | Go-to-market: social, B2B outreach, channels      | `04_go_to_market.md`    |
+| **Hephaestus**            | divine smith, master craftsman        | Assembly of the final plan from all prior outputs | `final_product_plan.md` |
 
 Why named agents? Because "Stage 3" is forgettable and "Hestia just finished your onboarding flow" is not. The mapping is documented in [docs/agents.md](docs/agents.md), the prompts in [`packages/engine/prompts/`](packages/engine/prompts/), and the implementation in [`packages/engine/tools/`](packages/engine/tools/).
 

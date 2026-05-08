@@ -14,9 +14,9 @@ User Goal ──▶ Athena (plan) ──▶ Checkpointed Steps ──▶ Hermes/
 
 ## Packages
 
-| Package | Language | Purpose |
-|---------|----------|---------|
-| `packages/engine` | Go | Core execution engine (`herald` binary) |
-| `apps/web` | TypeScript / Next.js | Plan viewer & checkpoint diff UI |
+| Package           | Language             | Purpose                                 |
+| ----------------- | -------------------- | --------------------------------------- |
+| `packages/engine` | Go                   | Core execution engine (`herald` binary) |
+| `apps/web`        | TypeScript / Next.js | Plan viewer & checkpoint diff UI        |
 
 See [ROADMAP.md](../ROADMAP.md) for the full phase plan.

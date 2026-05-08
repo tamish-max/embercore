@@ -69,7 +69,7 @@ make lint    # go vet + gofmt check
    cd packages/engine && make lint
    ```
 5. **Conventional commit** message (see below).
-6. **Open the PR** using the template — fill in *What*, *Why*, *How tested*, and the checklist.
+6. **Open the PR** using the template — fill in _What_, _Why_, _How tested_, and the checklist.
 7. **Be patient and kind.** Reviews often surface design questions. They are not personal.
 
 ### Commit style

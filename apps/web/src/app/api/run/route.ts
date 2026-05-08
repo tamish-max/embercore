@@ -9,10 +9,10 @@
  *   event: done   data: { ok, text, durationMs }
  *   event: error  data: { message }
  */
-import { runHeraldTool } from "@/lib/herald";
-import { ensureWorkspace, workspaceDir } from "@/lib/workspace";
+import { runHeraldTool } from '@/lib/herald';
+import { ensureWorkspace, workspaceDir } from '@/lib/workspace';
 
-export const runtime = "nodejs";
+export const runtime = 'nodejs';
 export const maxDuration = 900;
 
 function sseLine(event: string, data: unknown): string {
@@ -20,20 +20,20 @@ function sseLine(event: string, data: unknown): string {
 }
 
 export async function POST(req: Request) {
-  const apiKey = req.headers.get("x-anthropic-key") ?? "";
+  const apiKey = req.headers.get('x-anthropic-key') ?? '';
   if (!apiKey) {
-    return new Response("missing x-anthropic-key header", { status: 401 });
+    return new Response('missing x-anthropic-key header', { status: 401 });
   }
 
   let body: { tool?: string; args?: Record<string, unknown> };
   try {
     body = (await req.json()) as typeof body;
   } catch {
-    return new Response("invalid json body", { status: 400 });
+    return new Response('invalid json body', { status: 400 });
   }
 
   const tool = body.tool;
-  if (!tool) return new Response("tool is required", { status: 400 });
+  if (!tool) return new Response('tool is required', { status: 400 });
 
   await ensureWorkspace();
   const cwd = workspaceDir();
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
       const push = (event: string, data: unknown) =>
         controller.enqueue(enc.encode(sseLine(event, data)));
 
-      push("meta", { tool, args: body.args ?? {}, startedAt: Date.now(), cwd });
+      push('meta', { tool, args: body.args ?? {}, startedAt: Date.now(), cwd });
 
       const heartbeat = setInterval(() => {
         try {
@@ -64,18 +64,16 @@ export async function POST(req: Request) {
         // emit a few selected stderr lines (token + timing breadcrumbs)
         const interesting = result.stderr
           .split(/\r?\n/)
-          .filter((l) =>
-            /(tokens|complete|streaming|pass|wrote|elapsed|error)/i.test(l)
-          )
+          .filter((l) => /(tokens|complete|streaming|pass|wrote|elapsed|error)/i.test(l))
           .slice(-30);
-        for (const line of interesting) push("stderr", { line });
-        push("done", {
+        for (const line of interesting) push('stderr', { line });
+        push('done', {
           ok: result.ok,
           text: result.text,
           durationMs: result.durationMs,
         });
       } catch (e) {
-        push("error", { message: e instanceof Error ? e.message : String(e) });
+        push('error', { message: e instanceof Error ? e.message : String(e) });
       } finally {
         clearInterval(heartbeat);
         controller.close();
@@ -85,10 +83,10 @@ export async function POST(req: Request) {
 
   return new Response(stream, {
     headers: {
-      "content-type": "text/event-stream; charset=utf-8",
-      "cache-control": "no-cache, no-transform",
-      connection: "keep-alive",
-      "x-accel-buffering": "no",
+      'content-type': 'text/event-stream; charset=utf-8',
+      'cache-control': 'no-cache, no-transform',
+      connection: 'keep-alive',
+      'x-accel-buffering': 'no',
     },
   });
 }

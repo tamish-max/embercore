@@ -157,16 +157,16 @@ to re-run that stage with the notes injected into the agent's context.
 
 ## Tools (8)
 
-| Tool | Purpose |
-|------|---------|
-| `run_workflow` | Master orchestrator — runs the entire pipeline with crash-resume |
-| `pm_plan` | Reads brief → writes focused Agent 1 brief |
-| `run_research` | Agent 1 — market, ICP, competitors (web search) |
-| `run_brand` | Agent 2 — positioning, voice, pillars |
-| `run_ux` | Agent 3 — flows, screens, wireframes, prototype prompts |
-| `run_gtm` | Agent 4 — social (4a) + B2B outreach (4b) in parallel |
-| `request_approval` | Human-in-the-loop checkpoint (stdin) |
-| `assemble_plan` | Stitches every stage into `final_product_plan.md` |
+| Tool               | Purpose                                                          |
+| ------------------ | ---------------------------------------------------------------- |
+| `run_workflow`     | Master orchestrator — runs the entire pipeline with crash-resume |
+| `pm_plan`          | Reads brief → writes focused Agent 1 brief                       |
+| `run_research`     | Agent 1 — market, ICP, competitors (web search)                  |
+| `run_brand`        | Agent 2 — positioning, voice, pillars                            |
+| `run_ux`           | Agent 3 — flows, screens, wireframes, prototype prompts          |
+| `run_gtm`          | Agent 4 — social (4a) + B2B outreach (4b) in parallel            |
+| `request_approval` | Human-in-the-loop checkpoint (stdin)                             |
+| `assemble_plan`    | Stitches every stage into `final_product_plan.md`                |
 
 ## Install
 
@@ -289,11 +289,11 @@ session ID").
 
 ## Environment variables
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `ANTHROPIC_API_KEY` | *(required)* | Server exits non-zero on startup if missing |
-| `MAX_ITERATIONS_PER_STAGE` | `5` | Hard cap on iterate loops; auto-advances with warning when reached |
-| `CHECKPOINT_TIMEOUT_MINUTES` | `0` (off) | Auto-approve the checkpoint after N minutes of inactivity |
+| Variable                     | Default      | Purpose                                                            |
+| ---------------------------- | ------------ | ------------------------------------------------------------------ |
+| `ANTHROPIC_API_KEY`          | _(required)_ | Server exits non-zero on startup if missing                        |
+| `MAX_ITERATIONS_PER_STAGE`   | `5`          | Hard cap on iterate loops; auto-advances with warning when reached |
+| `CHECKPOINT_TIMEOUT_MINUTES` | `0` (off)    | Auto-approve the checkpoint after N minutes of inactivity          |
 
 ## Design guarantees
 

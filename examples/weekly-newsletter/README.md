@@ -6,11 +6,11 @@ A simpler, recurring workflow. Pulls last week's run from Hestia for context, ha
 
 Copy `inputs.example.json` to `inputs.json` and edit:
 
-| Field | What it is |
-|---|---|
-| `week_of` | ISO date of the Monday the issue covers. |
+| Field        | What it is                                            |
+| ------------ | ----------------------------------------------------- |
+| `week_of`    | ISO date of the Monday the issue covers.              |
 | `highlights` | 3–6 short bullets of what shipped, broke, or changed. |
-| `cta` | One call-to-action line for the footer. |
+| `cta`        | One call-to-action line for the footer.               |
 
 ## Outputs
 
@@ -18,12 +18,12 @@ A single assembled `expected/newsletter.mdx` ready to paste into your sender of 
 
 ## Agents
 
-| Stage | Agent | What it does |
-|---|---|---|
-| `load-prior-issue` | **Hestia** | Loads last week's run from the local SQLite store so Athena can avoid repeating callouts. |
-| `outline` | **Athena** | Drafts a 3–5 section outline from the highlights and prior context. |
-| `write-sections` | **Apollo** | Writes the actual prose for each outlined section. |
-| `assemble` | **Hephaestus** | Stitches the sections, intro, and CTA into a single MDX file. |
+| Stage              | Agent          | What it does                                                                              |
+| ------------------ | -------------- | ----------------------------------------------------------------------------------------- |
+| `load-prior-issue` | **Hestia**     | Loads last week's run from the local SQLite store so Athena can avoid repeating callouts. |
+| `outline`          | **Athena**     | Drafts a 3–5 section outline from the highlights and prior context.                       |
+| `write-sections`   | **Apollo**     | Writes the actual prose for each outlined section.                                        |
+| `assemble`         | **Hephaestus** | Stitches the sections, intro, and CTA into a single MDX file.                             |
 
 ## Scheduling
 

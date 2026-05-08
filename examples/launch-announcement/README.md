@@ -14,25 +14,25 @@ Three artifacts a small team would otherwise spend a day stitching together:
 
 Copy `inputs.example.json` to `inputs.json` and edit:
 
-| Field | What it is |
-|---|---|
-| `product_name` | The thing you're launching. |
-| `audience` | One sentence on who it's for. |
-| `tone` | Voice cue, e.g. `confident`, `playful`, `dry`. |
-| `launch_date` | ISO date. Used in copy and the email subject. |
+| Field          | What it is                                                                         |
+| -------------- | ---------------------------------------------------------------------------------- |
+| `product_name` | The thing you're launching.                                                        |
+| `audience`     | One sentence on who it's for.                                                      |
+| `tone`         | Voice cue, e.g. `confident`, `playful`, `dry`.                                     |
+| `launch_date`  | ISO date. Used in copy and the email subject.                                      |
 | `key_features` | 3–5 bullets. The fewer the better — Apollo writes tighter copy with sharper input. |
 
 ## Which agent does what
 
-| Stage | Agent | What it does |
-|---|---|---|
-| `plan` | **Athena** | Reads inputs, drafts the checkpoint graph below, hands off. |
-| `research-positioning` | **Athena** | Pulls a one-paragraph positioning angle from the inputs. |
-| `draft-landing-hero` | **Apollo** | Writes the landing hero. |
-| `draft-email` | **Apollo** | Writes the email, depends on the positioning angle. |
-| `draft-social` | **Apollo** | Writes three social posts, one per platform. |
-| `assemble-bundle` | **Hephaestus** | Bundles everything into the `expected/` shape on disk. |
-| `persist` | **Hestia** | Stores the run, artifacts, and checkpoints in the local SQLite store so the next launch can reference it. |
+| Stage                  | Agent          | What it does                                                                                              |
+| ---------------------- | -------------- | --------------------------------------------------------------------------------------------------------- |
+| `plan`                 | **Athena**     | Reads inputs, drafts the checkpoint graph below, hands off.                                               |
+| `research-positioning` | **Athena**     | Pulls a one-paragraph positioning angle from the inputs.                                                  |
+| `draft-landing-hero`   | **Apollo**     | Writes the landing hero.                                                                                  |
+| `draft-email`          | **Apollo**     | Writes the email, depends on the positioning angle.                                                       |
+| `draft-social`         | **Apollo**     | Writes three social posts, one per platform.                                                              |
+| `assemble-bundle`      | **Hephaestus** | Bundles everything into the `expected/` shape on disk.                                                    |
+| `persist`              | **Hestia**     | Stores the run, artifacts, and checkpoints in the local SQLite store so the next launch can reference it. |
 
 The engine binary that drives all of this is `herald` (Hermes by name, herald by command).
 

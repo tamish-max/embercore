@@ -6,11 +6,11 @@ We take security seriously. Embercore is local-first and BYOK by design — your
 
 Embercore is pre-1.0 and moves fast. Only the latest `main` and the most recent tagged release receive security fixes.
 
-| Version       | Supported          |
-| ------------- | ------------------ |
-| `main`        | ✅                 |
-| latest tag    | ✅                 |
-| older tags    | ❌                 |
+| Version    | Supported |
+| ---------- | --------- |
+| `main`     | ✅        |
+| latest tag | ✅        |
+| older tags | ❌        |
 
 ## Reporting a Vulnerability
 
@@ -31,12 +31,12 @@ Please include:
 
 ### What to expect
 
-| Stage                  | Target                                                |
-| ---------------------- | ----------------------------------------------------- |
-| Acknowledgement        | Within **72 hours**                                   |
-| Triage + severity call | Within **7 days**                                     |
+| Stage                  | Target                                                      |
+| ---------------------- | ----------------------------------------------------------- |
+| Acknowledgement        | Within **72 hours**                                         |
+| Triage + severity call | Within **7 days**                                           |
 | Fix or mitigation plan | Within **30 days** for high/critical; best-effort otherwise |
-| Public disclosure      | Coordinated with you, after a fix is available        |
+| Public disclosure      | Coordinated with you, after a fix is available              |
 
 We follow [coordinated disclosure](https://en.wikipedia.org/wiki/Coordinated_vulnerability_disclosure). We will credit reporters in the advisory and `CHANGELOG.md` unless you prefer to remain anonymous.
 

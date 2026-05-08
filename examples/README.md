@@ -34,10 +34,10 @@ Embercore never ships your keys anywhere. Set `ANTHROPIC_API_KEY` (or whichever 
 
 ## Available examples
 
-| Example | What it does |
-|---|---|
+| Example                                         | What it does                                                                                                         |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | [`launch-announcement/`](./launch-announcement) | End-to-end product launch: landing hero, email, three social posts. Shows the full plan → checkpoint → execute loop. |
-| [`weekly-newsletter/`](./weekly-newsletter) | Recurring newsletter draft assembled from highlights. Shorter graph, demonstrates Hestia loading prior-week context. |
+| [`weekly-newsletter/`](./weekly-newsletter)     | Recurring newsletter draft assembled from highlights. Shorter graph, demonstrates Hestia loading prior-week context. |
 
 ## Adding your own
 
