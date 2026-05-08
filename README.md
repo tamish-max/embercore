@@ -23,6 +23,8 @@
 <a href="https://github.com/embercore-labs/embercore/blob/main/LICENSE"><img src="https://img.shields.io/github/license/embercore-labs/embercore?style=for-the-badge&color=FF6B35" alt="MIT License" /></a>
 &nbsp;
 <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-compatible-1D3557?style=for-the-badge" alt="MCP Compatible" /></a>
+&nbsp;
+<a href="https://embercore-labs.github.io/embercore"><img src="https://img.shields.io/badge/📖_Docs-GitHub_Pages-blue?style=for-the-badge" alt="Documentation" /></a>
 
 <br/>
 
@@ -276,12 +278,12 @@ We mean it when we say PRs welcome. The repo is fresh, the surface is small, and
 
 Full detail in **[ROADMAP.md](ROADMAP.md)**. The short version:
 
-| Phase                             | Focus                                                | Status       |
-| --------------------------------- | ---------------------------------------------------- | ------------ |
-| **Phase 0** — Foundations         | Repo scaffold, OSS docs, BYOK architecture           | ✅ Shipped   |
-| **Phase 1** — Core Loop           | End-to-end plan → checkpoint → execute pipeline      | 🧭 Next up   |
-| **Phase 2** — Marketing Workflows | Apollo, Hephaestus, workflow templates, review queue | 💭 Exploring |
-| **Phase 3** — MCP & Integrations  | MCP server tools, plugin API, local providers        | 💭 Exploring |
+| Phase                             | Focus                                                | Status         |
+| --------------------------------- | ---------------------------------------------------- | -------------- |
+| **Phase 0** — Foundations         | Repo scaffold, OSS docs, BYOK architecture           | ✅ Complete    |
+| **Phase 1** — Core Loop           | End-to-end plan → checkpoint → execute pipeline      | ✅ Complete    |
+| **Phase 2** — Marketing Workflows | Apollo, Hephaestus, workflow templates, review queue | 🧭 In progress |
+| **Phase 3** — MCP & Integrations  | MCP server tools, plugin API, local providers        | 💭 Exploring   |
 
 > The default forever-future for embercore is **"OSS, BYOK, runs on your machine."**
 

@@ -1,3 +1,9 @@
+---
+title: Glossary
+nav_order: 7
+description: "Reference of Embercore-specific terminology and concepts."
+---
+
 # Embercore Glossary
 
 A reference of Embercore-specific terminology. See also the [Architecture Decision Records](./decisions/) for the reasoning behind these concepts.

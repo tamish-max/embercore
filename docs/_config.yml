@@ -1,0 +1,19 @@
+title: Embercore
+description: Open-source AI marketing agent toolkit
+theme: jekyll-theme-cayman
+baseurl: "/embercore"
+url: "https://embercore-labs.github.io"
+markdown: kramdown
+plugins:
+  - jekyll-relative-links
+  - jekyll-seo-tag
+
+relative_links:
+  enabled: true
+  collections: true
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

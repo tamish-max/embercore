@@ -1,3 +1,9 @@
+---
+title: Architecture Decisions
+nav_order: 8
+description: "Architecture Decision Records documenting key design choices in Embercore."
+---
+
 # Architecture Decision Records
 
 This directory contains Architecture Decision Records (ADRs) for the Embercore project. ADRs document significant technical and design decisions along with their context and consequences.

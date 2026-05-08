@@ -1,3 +1,9 @@
+---
+title: Quick Start
+nav_order: 1
+description: "Install Embercore and generate your first marketing plan."
+---
+
 # Getting Started
 
 This guide walks you through installing Embercore, generating your first marketing plan, executing it, and viewing results in the dashboard.

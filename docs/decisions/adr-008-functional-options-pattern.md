@@ -1,3 +1,8 @@
+---
+title: "ADR-008: Functional Options Pattern"
+parent: Architecture Decisions
+---
+
 # ADR-008: Functional Options Pattern for Agents
 
 **Status:** Accepted  

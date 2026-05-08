@@ -1,3 +1,8 @@
+---
+title: "ADR-004: Greek God Agent Naming"
+parent: Architecture Decisions
+---
+
 # ADR-004: Greek God Agent Naming
 
 **Status:** Accepted  

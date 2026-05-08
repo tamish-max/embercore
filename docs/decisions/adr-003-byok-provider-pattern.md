@@ -1,3 +1,8 @@
+---
+title: "ADR-003: BYOK Provider Pattern"
+parent: Architecture Decisions
+---
+
 # ADR-003: BYOK Provider Pattern
 
 **Status:** Accepted  

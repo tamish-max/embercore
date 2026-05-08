@@ -1,3 +1,9 @@
+---
+title: Contributing
+nav_order: 5
+description: "Development workflow and contribution guide for Embercore."
+---
+
 # Contributing to Embercore
 
 This guide covers the development workflow for contributing to Embercore's engine and web dashboard. For the project's contribution policies, PR process, and code of conduct, see the root [CONTRIBUTING.md](../CONTRIBUTING.md).

@@ -1,3 +1,8 @@
+---
+title: "ADR-006: MCP as Integration Protocol"
+parent: Architecture Decisions
+---
+
 # ADR-006: MCP as Integration Protocol
 
 **Status:** Accepted  

@@ -1,3 +1,8 @@
+---
+title: "ADR-002: Pure Go SQLite"
+parent: Architecture Decisions
+---
+
 # ADR-002: Pure Go SQLite via modernc.org
 
 **Status:** Accepted  

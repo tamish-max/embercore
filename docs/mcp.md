@@ -1,3 +1,9 @@
+---
+title: MCP Integration
+nav_order: 4
+description: "Using Embercore as an MCP server with Claude Desktop, Cursor, and other clients."
+---
+
 # MCP Integration Guide
 
 Embercore is an [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server. This means you can use it as a tool from any MCP-compatible client — Claude Desktop, VS Code with GitHub Copilot, Cursor, and others.

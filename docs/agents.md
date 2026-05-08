@@ -1,3 +1,9 @@
+---
+title: Agents
+nav_order: 2
+description: "The five Greek-god agents that power Embercore's marketing pipeline."
+---
+
 # Agent Reference
 
 Embercore is built around five specialised agents, each named after a Greek deity. They work together in a pipeline: **Athena** creates the plan, **Hermes** orchestrates execution, **Apollo** writes copy, **Hephaestus** assembles deliverables, and **Hestia** manages persistence.

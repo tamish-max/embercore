@@ -1,3 +1,8 @@
+---
+title: "ADR-005: Plan-First Checkpointed Workflow"
+parent: Architecture Decisions
+---
+
 # ADR-005: Plan-First, Human-Checkpointed Workflow
 
 **Status:** Accepted  

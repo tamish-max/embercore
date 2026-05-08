@@ -1,3 +1,9 @@
+---
+title: Development
+nav_order: 6
+description: "Comprehensive development setup and workflow guide for contributors."
+---
+
 # Embercore Development Guide
 
 A comprehensive guide for contributors. For project-specific terminology, see the [Glossary](./glossary.md). For design rationale, see the [Architecture Decision Records](./decisions/).

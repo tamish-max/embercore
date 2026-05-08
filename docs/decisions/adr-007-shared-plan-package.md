@@ -1,3 +1,8 @@
+---
+title: "ADR-007: Shared Plan Package"
+parent: Architecture Decisions
+---
+
 # ADR-007: Shared Plan Package vs Per-Agent Types
 
 **Status:** Accepted  

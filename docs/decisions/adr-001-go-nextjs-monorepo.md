@@ -1,3 +1,8 @@
+---
+title: "ADR-001: Go + Next.js Monorepo"
+parent: Architecture Decisions
+---
+
 # ADR-001: Go + Next.js Monorepo
 
 **Status:** Accepted  

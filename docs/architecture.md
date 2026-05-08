@@ -1,3 +1,9 @@
+---
+title: Architecture
+nav_order: 3
+description: "System design, data flow, and component overview for Embercore."
+---
+
 # Architecture Guide
 
 This document describes how Embercore is structured, how data flows through the system, and how key subsystems work.
