@@ -2,24 +2,26 @@
 /**
  * /setup — paste your Anthropic API key. Stored in browser localStorage only.
  */
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+
+const STORAGE_KEY = 'embercore.anthropic_key';
 
 export default function SetupPage() {
-  const [key, setKey] = useState('');
+  const [key, setKey] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem(STORAGE_KEY) ?? '';
+    }
+    return '';
+  });
   const [saved, setSaved] = useState(false);
 
-  useEffect(() => {
-    const k = localStorage.getItem('helard.anthropic_key') ?? '';
-    setKey(k);
-  }, []);
-
   function save() {
-    localStorage.setItem('helard.anthropic_key', key.trim());
+    localStorage.setItem(STORAGE_KEY, key.trim());
     setSaved(true);
     setTimeout(() => setSaved(false), 1500);
   }
   function clear() {
-    localStorage.removeItem('helard.anthropic_key');
+    localStorage.removeItem(STORAGE_KEY);
     setKey('');
   }
 

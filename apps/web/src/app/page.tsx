@@ -5,7 +5,6 @@ import { plans, agents, recentActivity, stats } from '@/lib/mock-data';
 
 export default function Dashboard() {
   const activePlans = plans.filter((p) => p.status === 'running');
-  const activeAgents = agents.filter((a) => a.status === 'active');
 
   return (
     <div className="space-y-8">

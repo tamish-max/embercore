@@ -174,7 +174,6 @@ export default function PlanPage() {
       }
       return recovered ? { ...m, stages } : m;
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function setStage(id: string, patch: Partial<StageMem>) {
