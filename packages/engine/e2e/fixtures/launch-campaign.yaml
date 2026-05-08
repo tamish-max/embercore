@@ -1,0 +1,45 @@
+name: launch-campaign
+description: End-to-end product launch campaign
+agents_used:
+  - Athena
+  - Apollo
+  - Hermes
+inputs:
+  - name: product_name
+    type: string
+    description: Name of the product
+    required: true
+  - name: target_audience
+    type: string
+    description: Target audience description
+    required: true
+checkpoints:
+  - id: research
+    agent: Athena
+    action: Market Research
+    outputs:
+      - research_report
+  - id: copy
+    agent: Apollo
+    action: Write Launch Copy
+    depends_on: [research]
+    outputs:
+      - launch_copy
+  - id: social
+    agent: Hermes
+    action: Create Social Posts
+    depends_on: [copy]
+    outputs:
+      - social_posts
+  - id: email
+    agent: Hermes
+    action: Draft Email Campaign
+    depends_on: [copy]
+    outputs:
+      - email_sequence
+  - id: review
+    agent: Athena
+    action: Final Review
+    depends_on: [social, email]
+    outputs:
+      - review_summary

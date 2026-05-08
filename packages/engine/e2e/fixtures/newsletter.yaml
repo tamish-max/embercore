@@ -1,0 +1,29 @@
+name: weekly-newsletter
+description: Weekly newsletter generation pipeline
+agents_used:
+  - Athena
+  - Apollo
+  - Hephaestus
+inputs:
+  - name: topic
+    type: string
+    description: Newsletter topic
+    required: true
+checkpoints:
+  - id: outline
+    agent: Athena
+    action: Generate Outline
+    outputs:
+      - outline_draft
+  - id: draft
+    agent: Apollo
+    action: Write Draft
+    depends_on: [outline]
+    outputs:
+      - newsletter_draft
+  - id: format
+    agent: Hephaestus
+    action: Format for Email
+    depends_on: [draft]
+    outputs:
+      - formatted_email
