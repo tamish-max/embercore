@@ -12,8 +12,8 @@ A living document. No dates — we ship when it's good. Order is roughly priorit
 - ✅ Engine rebrand (`herald`)
 - ✅ MIT license + OSS docs (README, CONTRIBUTING, CoC, SECURITY)
 - ✅ BYOK + local-first architecture
-- 🚧 `.editorconfig`, `.nvmrc`, root `package.json`, `pnpm-workspace.yaml`
-- 🚧 Issue + PR templates, Dependabot, basic CI
+- ✅ `.editorconfig`, `.nvmrc`, root `package.json`, `pnpm-workspace.yaml`
+- ✅ Issue + PR templates, Dependabot, basic CI
 
 ## Phase 1 — Core Loop 🧭
 
