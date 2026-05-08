@@ -62,6 +62,12 @@ type StepResult struct {
 // then walks the topologically-sorted layers, executing each step and
 // pausing at checkpoints when required.
 func (h *Hermes) ExecutePlan(ctx context.Context, spec *plan.Spec, opts ExecOpts) (*ExecResult, error) {
+	if h.provider == nil {
+		return nil, fmt.Errorf("embercore: provider is required for ExecutePlan")
+	}
+	if h.hestia == nil {
+		return nil, fmt.Errorf("embercore: hestia is required for ExecutePlan")
+	}
 	if err := plan.Validate(spec); err != nil {
 		return nil, fmt.Errorf("hermes: %w", err)
 	}
@@ -113,6 +119,12 @@ func (h *Hermes) ExecutePlan(ctx context.Context, spec *plan.Spec, opts ExecOpts
 
 // ResumePlan resumes a paused run from the last completed checkpoint.
 func (h *Hermes) ResumePlan(ctx context.Context, runID string) (*ExecResult, error) {
+	if h.provider == nil {
+		return nil, fmt.Errorf("embercore: provider is required for ResumePlan")
+	}
+	if h.hestia == nil {
+		return nil, fmt.Errorf("embercore: hestia is required for ResumePlan")
+	}
 	state, err := h.hestia.ResumeRun(ctx, runID)
 	if err != nil {
 		return nil, fmt.Errorf("hermes: %w", err)

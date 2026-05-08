@@ -65,6 +65,9 @@ func ParsePlan(yamlBytes []byte) (*PlanSpec, error) {
 //   - no circular dependencies
 //   - all agents are in the known set
 func ValidatePlan(plan *PlanSpec) error {
+	if plan == nil {
+		return fmt.Errorf("athena: validate: plan spec is nil")
+	}
 	if len(plan.Checkpoints) == 0 {
 		return fmt.Errorf("athena: validate: plan must have at least one checkpoint")
 	}

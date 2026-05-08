@@ -60,13 +60,29 @@ func cwd() string {
 	return d
 }
 
+// sanitizeFilename validates that filename does not escape the output directory.
+func sanitizeFilename(filename string) (string, error) {
+	cleaned := filepath.Clean(filename)
+	if filepath.IsAbs(cleaned) {
+		return "", fmt.Errorf("absolute paths are not allowed: %q", filename)
+	}
+	if strings.HasPrefix(cleaned, "..") || strings.Contains(cleaned, string(filepath.Separator)+"..") {
+		return "", fmt.Errorf("path traversal is not allowed: %q", filename)
+	}
+	return cleaned, nil
+}
+
 // WriteOutput writes content to output/filename atomically.
 func WriteOutput(filename, content string) error {
+	safe, err := sanitizeFilename(filename)
+	if err != nil {
+		return fmt.Errorf("write output: %w", err)
+	}
 	dir, err := OutputDir()
 	if err != nil {
 		return err
 	}
-	finalPath := filepath.Join(dir, filename)
+	finalPath := filepath.Join(dir, safe)
 	tmpPath := finalPath + ".tmp"
 
 	if err := os.WriteFile(tmpPath, []byte(content), 0o644); err != nil {
@@ -83,11 +99,15 @@ func WriteOutput(filename, content string) error {
 
 // ReadOutput reads output/filename. Returns a descriptive error if not found.
 func ReadOutput(filename string) (string, error) {
+	safe, err := sanitizeFilename(filename)
+	if err != nil {
+		return "", fmt.Errorf("read output: %w", err)
+	}
 	dir, err := OutputDir()
 	if err != nil {
 		return "", err
 	}
-	p := filepath.Join(dir, filename)
+	p := filepath.Join(dir, safe)
 	b, err := os.ReadFile(p)
 	if errors.Is(err, os.ErrNotExist) {
 		return "", fmt.Errorf("stage output %q not found — run the prior stage first", filename)
@@ -114,44 +134,81 @@ func ReadBrief(briefPath string) (string, error) {
 }
 
 func OutputExists(filename string) bool {
+	safe, err := sanitizeFilename(filename)
+	if err != nil {
+		return false
+	}
 	dir, err := OutputDir()
 	if err != nil {
 		return false
 	}
-	_, err = os.Stat(filepath.Join(dir, filename))
+	_, err = os.Stat(filepath.Join(dir, safe))
 	return err == nil
 }
 
 func lockPath(filename string) (string, error) {
+	safe, err := sanitizeFilename(filename)
+	if err != nil {
+		return "", fmt.Errorf("lock path: %w", err)
+	}
 	dir, err := OutputDir()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(dir, filename+".lock"), nil
+	return filepath.Join(dir, safe+".lock"), nil
 }
 
-// AcquireLock creates a PID lockfile. Auto-clears stale locks (dead process).
+// AcquireLock creates a PID lockfile atomically using O_CREATE|O_EXCL.
+// Stale locks from dead processes are auto-cleared.
 func AcquireLock(filename string) error {
 	lp, err := lockPath(filename)
 	if err != nil {
 		return err
 	}
 
-	if b, err := os.ReadFile(lp); err == nil {
-		pid, err := strconv.Atoi(strings.TrimSpace(string(b)))
-		if err == nil {
-			proc, err := os.FindProcess(pid)
-			if err == nil {
-				if err := proc.Signal(os.Signal(nil)); err == nil {
-					return fmt.Errorf("%s is locked by process %d — retry in a moment", filename, pid)
-				}
-			}
-			logger.Warn("clearing stale lock", "file", filename, "pid", pid)
+	// Try atomic create first — O_CREATE|O_EXCL fails if the file exists.
+	f, err := os.OpenFile(lp, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	if err == nil {
+		// Lock file didn't exist — we own it.
+		_, wErr := f.WriteString(strconv.Itoa(os.Getpid()))
+		f.Close()
+		if wErr != nil {
 			os.Remove(lp)
+			return fmt.Errorf("write lock: %w", wErr)
+		}
+		return nil
+	}
+
+	// File already exists — check if the owning process is still alive.
+	b, readErr := os.ReadFile(lp)
+	if readErr != nil {
+		return fmt.Errorf("%s is locked (cannot read lock): %w", filename, readErr)
+	}
+	pid, convErr := strconv.Atoi(strings.TrimSpace(string(b)))
+	if convErr == nil {
+		proc, findErr := os.FindProcess(pid)
+		if findErr == nil {
+			if sigErr := proc.Signal(os.Signal(nil)); sigErr == nil {
+				return fmt.Errorf("%s is locked by process %d — retry in a moment", filename, pid)
+			}
 		}
 	}
 
-	return os.WriteFile(lp, []byte(strconv.Itoa(os.Getpid())), 0o644)
+	// Stale lock — remove and retry once.
+	logger.Warn("clearing stale lock", "file", filename, "pid", pid)
+	os.Remove(lp)
+
+	f, err = os.OpenFile(lp, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	if err != nil {
+		return fmt.Errorf("%s lock contention: %w", filename, err)
+	}
+	_, wErr := f.WriteString(strconv.Itoa(os.Getpid()))
+	f.Close()
+	if wErr != nil {
+		os.Remove(lp)
+		return fmt.Errorf("write lock: %w", wErr)
+	}
+	return nil
 }
 
 // ReleaseLock removes the lockfile. Always call via defer.

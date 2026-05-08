@@ -429,6 +429,42 @@ func TestNewWithOptions(t *testing.T) {
 }
 
 // ---------------------------------------------------------------------------
+// TestBuild_XSSPrevention
+// ---------------------------------------------------------------------------
+
+func TestBuild_XSSPrevention(t *testing.T) {
+	h := New()
+
+	result, err := h.Build(context.Background(), BuildRequest{
+		Type: TypeEmailHTML,
+		Content: map[string]string{
+			"headline": `<script>alert("xss")</script>`,
+			"body":     "<p>Safe body content</p>",
+			"cta_text": `"><img src=x onerror=alert(1)>`,
+			"cta_url":  `javascript:alert('xss')`,
+			"subject":  `<img src=x onerror=alert(1)>`,
+		},
+		Config: BuildConfig{
+			Brand: BrandKit{
+				CompanyName: `<script>alert("brand")</script>`,
+				FooterText:  `<script>alert("footer")</script>`,
+			},
+		},
+	})
+
+	require.NoError(t, err)
+
+	// The script tags must be escaped in the output
+	assert.NotContains(t, result.Output, `<script>alert("xss")</script>`)
+	assert.NotContains(t, result.Output, `<script>alert("brand")</script>`)
+	assert.NotContains(t, result.Output, `<script>alert("footer")</script>`)
+	assert.Contains(t, result.Output, "&lt;script&gt;")
+
+	// Body is intentionally NOT escaped (it's expected to contain HTML)
+	assert.Contains(t, result.Output, "<p>Safe body content</p>")
+}
+
+// ---------------------------------------------------------------------------
 // TestBuild_EmptyContent
 // ---------------------------------------------------------------------------
 

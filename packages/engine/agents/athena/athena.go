@@ -33,6 +33,9 @@ func New(p provider.Provider, h *hestia.Hestia) *Athena {
 // the LLM with a planning prompt, parses the YAML output, validates it, and
 // optionally persists via Hestia.
 func (a *Athena) GeneratePlan(ctx context.Context, brief string, opts PlanOpts) (*PlanSpec, error) {
+	if a.provider == nil {
+		return nil, fmt.Errorf("embercore: provider is required for GeneratePlan")
+	}
 	if brief == "" {
 		return nil, fmt.Errorf("athena: brief must not be empty")
 	}

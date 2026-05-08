@@ -3,6 +3,7 @@ package hephaestus
 import (
 	"encoding/json"
 	"fmt"
+	"html"
 	"regexp"
 	"strings"
 )
@@ -23,14 +24,14 @@ func assembleEmailHTML(req BuildRequest) string {
 		fontFamily = "Arial, Helvetica, sans-serif"
 	}
 
-	headline := req.Content["headline"]
+	headline := html.EscapeString(req.Content["headline"])
 	body := req.Content["body"]
-	subject := req.Content["subject"]
+	subject := html.EscapeString(req.Content["subject"])
 	if subject == "" {
 		subject = headline
 	}
-	ctaText := req.Content["cta_text"]
-	ctaURL := req.Content["cta_url"]
+	ctaText := html.EscapeString(req.Content["cta_text"])
+	ctaURL := html.EscapeString(req.Content["cta_url"])
 	if ctaURL == "" {
 		ctaURL = "#"
 	}
@@ -43,7 +44,7 @@ func assembleEmailHTML(req BuildRequest) string {
 			if alt == "" {
 				alt = a.Name
 			}
-			imageHTML += fmt.Sprintf(`<img src="%s" alt="%s" style="max-width:100%%;height:auto;display:block;margin:16px 0;">`, a.URL, alt)
+			imageHTML += fmt.Sprintf(`<img src="%s" alt="%s" style="max-width:100%%;height:auto;display:block;margin:16px 0;">`, html.EscapeString(a.URL), html.EscapeString(alt))
 		}
 	}
 
@@ -85,9 +86,9 @@ func assembleEmailHTML(req BuildRequest) string {
     <div class="header">`)
 	if brand.LogoURL != "" {
 		b.WriteString(fmt.Sprintf(`
-      <img src="%s" alt="%s" style="max-width:150px;height:auto;">`, brand.LogoURL, brand.CompanyName))
+      <img src="%s" alt="%s" style="max-width:150px;height:auto;">`, html.EscapeString(brand.LogoURL), html.EscapeString(brand.CompanyName)))
 	} else {
-		headerText := brand.CompanyName
+		headerText := html.EscapeString(brand.CompanyName)
 		if headerText == "" {
 			headerText = subject
 		}
@@ -119,9 +120,9 @@ func assembleEmailHTML(req BuildRequest) string {
     <div class="footer">
       `)
 	if brand.FooterText != "" {
-		b.WriteString(brand.FooterText)
+		b.WriteString(html.EscapeString(brand.FooterText))
 	} else if brand.CompanyName != "" {
-		b.WriteString(fmt.Sprintf("&copy; %s. All rights reserved.", brand.CompanyName))
+		b.WriteString(fmt.Sprintf("&copy; %s. All rights reserved.", html.EscapeString(brand.CompanyName)))
 	}
 	b.WriteString(`
     </div>

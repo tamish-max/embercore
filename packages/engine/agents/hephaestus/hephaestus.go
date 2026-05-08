@@ -61,6 +61,10 @@ func (h *Hephaestus) Build(ctx context.Context, req BuildRequest) (*BuildResult,
 	if req.Content == nil || len(req.Content) == 0 {
 		return nil, fmt.Errorf("hephaestus: content must not be empty")
 	}
+	// Template and deterministic paths don't need a provider, but if
+	// no template is set and no provider is available, we fall through
+	// to deterministic assembly which is safe. Provider is only required
+	// when the caller explicitly relies on LLM-enhanced assembly.
 
 	slog.Debug("hephaestus: building deliverable",
 		"type", string(req.Type),

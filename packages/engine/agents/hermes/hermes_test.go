@@ -91,6 +91,36 @@ func simplePlan() *plan.Spec {
 	}
 }
 
+func TestExecutePlanNilProvider(t *testing.T) {
+	h := New(nil, newTestHestia(t), testLogger())
+	_, err := h.ExecutePlan(context.Background(), simplePlan(), ExecOpts{AutoApprove: true})
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "provider is required")
+}
+
+func TestExecutePlanNilHestia(t *testing.T) {
+	mp := &mockProvider{}
+	h := New(mp, nil, testLogger())
+	_, err := h.ExecutePlan(context.Background(), simplePlan(), ExecOpts{AutoApprove: true})
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "hestia is required")
+}
+
+func TestResumePlanNilProvider(t *testing.T) {
+	h := New(nil, newTestHestia(t), testLogger())
+	_, err := h.ResumePlan(context.Background(), "some-run")
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "provider is required")
+}
+
+func TestResumePlanNilHestia(t *testing.T) {
+	mp := &mockProvider{}
+	h := New(mp, nil, testLogger())
+	_, err := h.ResumePlan(context.Background(), "some-run")
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "hestia is required")
+}
+
 func TestExecutePlan(t *testing.T) {
 	mp := &mockProvider{}
 	h := New(mp, newTestHestia(t), testLogger())

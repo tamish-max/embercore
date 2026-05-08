@@ -95,6 +95,12 @@ func TestParsePlanWeeklyNewsletter(t *testing.T) {
 // ---------------------------------------------------------------------------
 
 func TestValidatePlan(t *testing.T) {
+	t.Run("nil plan", func(t *testing.T) {
+		err := ValidatePlan(nil)
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "nil")
+	})
+
 	t.Run("empty checkpoints", func(t *testing.T) {
 		err := ValidatePlan(&PlanSpec{})
 		require.Error(t, err)
@@ -217,6 +223,17 @@ func TestExtractYAML(t *testing.T) {
 		_, err := ExtractYAML("```yaml\n\n```")
 		require.Error(t, err)
 	})
+}
+
+// ---------------------------------------------------------------------------
+// TestGeneratePlanNilProvider
+// ---------------------------------------------------------------------------
+
+func TestGeneratePlanNilProvider(t *testing.T) {
+	a := New(nil, nil)
+	_, err := a.GeneratePlan(context.Background(), "some brief", PlanOpts{})
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "provider is required")
 }
 
 // ---------------------------------------------------------------------------
