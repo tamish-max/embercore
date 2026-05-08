@@ -65,6 +65,22 @@
   --color-st-error: var(--st-error);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* ── Ember dark theme ── */
+  --color-ember: #FF6B35;
+  --color-ember-light: #FF8F66;
+  --color-ember-dark: #CC5529;
+  --color-gold: #F7C948;
+  --color-fire: #E63946;
+  --color-navy: #1D3557;
+  --color-navy-light: #264573;
+  --color-dark-surface: #0D1B2A;
+  --color-dark-card: #132238;
+  --color-text-heading: #FFFFFF;
+  --color-text-body: #E0E0E0;
+  --color-text-muted: #8899AA;
+  --color-border: #2A4060;
+  --color-success: #10B981;
 }
 
 html, body {
@@ -322,4 +338,14 @@ button:focus-visible, a:focus-visible, .btn-dotted:focus-visible, .btn-solid:foc
   background: rgba(154,103,0,0.06);
   border-color: rgba(154,103,0,0.25);
   color: var(--st-checkpoint);
+}
+
+/* ── Ember dark theme overrides ── */
+html.dark body {
+  background: var(--color-dark-surface, #0D1B2A);
+  color: var(--color-text-body, #E0E0E0);
+}
+html.dark ::selection {
+  background: var(--color-ember, #FF6B35);
+  color: #fff;
 }
