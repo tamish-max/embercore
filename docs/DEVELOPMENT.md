@@ -1,7 +1,7 @@
 ---
 title: Development
 nav_order: 6
-description: "Comprehensive development setup and workflow guide for contributors."
+description: 'Comprehensive development setup and workflow guide for contributors.'
 ---
 
 # Embercore Development Guide
@@ -12,13 +12,13 @@ A comprehensive guide for contributors. For project-specific terminology, see th
 
 ## Prerequisites
 
-| Tool | Version | Purpose |
-|------|---------|---------|
-| **Go** | 1.23+ | Engine development |
-| **Node.js** | 20+ | Web dashboard (see `.nvmrc`) |
-| **pnpm** | 9+ | Monorepo package management |
-| **Anthropic API key** | — | Required for E2E tests (`ANTHROPIC_API_KEY`) |
-| **Git** | — | Version control |
+| Tool                  | Version | Purpose                                      |
+| --------------------- | ------- | -------------------------------------------- |
+| **Go**                | 1.23+   | Engine development                           |
+| **Node.js**           | 20+     | Web dashboard (see `.nvmrc`)                 |
+| **pnpm**              | 9+      | Monorepo package management                  |
+| **Anthropic API key** | —       | Required for E2E tests (`ANTHROPIC_API_KEY`) |
+| **Git**               | —       | Version control                              |
 
 ---
 
@@ -140,6 +140,7 @@ tools/          ──→  agents/*  ──→  internal/provider/
 ```
 
 Key relationships:
+
 - **`tools/`** handlers invoke agents and reference `plan/` types
 - **All agents** depend on `internal/provider/` for LLM access (via `WithProvider`)
 - **Athena, Hermes, Apollo, Hephaestus** optionally depend on **Hestia** for persistence
@@ -341,12 +342,12 @@ Update the [Glossary](./glossary.md) and [ADR-003](./decisions/adr-003-byok-prov
 
 ## Testing Strategy
 
-| Layer | Tool | Location | What it tests |
-|-------|------|----------|---------------|
-| Unit | `go test` | `*_test.go` alongside source | Individual functions and types |
-| Integration | `go test` | `e2e/` | Full workflow with real LLM calls |
-| Lint | `make lint` | Engine-wide | Code style and static analysis |
-| Web lint | `pnpm lint` | `apps/web/` | ESLint for TypeScript/React |
+| Layer       | Tool        | Location                     | What it tests                     |
+| ----------- | ----------- | ---------------------------- | --------------------------------- |
+| Unit        | `go test`   | `*_test.go` alongside source | Individual functions and types    |
+| Integration | `go test`   | `e2e/`                       | Full workflow with real LLM calls |
+| Lint        | `make lint` | Engine-wide                  | Code style and static analysis    |
+| Web lint    | `pnpm lint` | `apps/web/`                  | ESLint for TypeScript/React       |
 
 ### Running tests
 
@@ -379,19 +380,19 @@ go test -v ./...
 
 ## Environment Variables Reference
 
-| Variable | Required | Default | Purpose |
-|----------|----------|---------|---------|
-| `ANTHROPIC_API_KEY` | Yes* | — | Anthropic API authentication |
-| `OPENAI_API_KEY` | Yes* | — | OpenAI API authentication |
-| `EMBERCORE_PROVIDER` | No | `anthropic` | Provider selection |
-| `EMBERCORE_MODEL` | No | Provider default | Model override |
-| `OPENAI_BASE_URL` | No | OpenAI default | Custom endpoint (Ollama, LM Studio) |
-| `HERALD_MODEL` | No | — | Herald client model override |
-| `HERALD_MAX_TOKENS` | No | — | Herald max token limit |
-| `HERALD_TIMEOUT_SECONDS` | No | — | Herald request timeout |
-| `HERALD_ANTHROPIC_BASE_URL` | No | — | Herald custom Anthropic endpoint |
+| Variable                    | Required | Default          | Purpose                             |
+| --------------------------- | -------- | ---------------- | ----------------------------------- |
+| `ANTHROPIC_API_KEY`         | Yes\*    | —                | Anthropic API authentication        |
+| `OPENAI_API_KEY`            | Yes\*    | —                | OpenAI API authentication           |
+| `EMBERCORE_PROVIDER`        | No       | `anthropic`      | Provider selection                  |
+| `EMBERCORE_MODEL`           | No       | Provider default | Model override                      |
+| `OPENAI_BASE_URL`           | No       | OpenAI default   | Custom endpoint (Ollama, LM Studio) |
+| `HERALD_MODEL`              | No       | —                | Herald client model override        |
+| `HERALD_MAX_TOKENS`         | No       | —                | Herald max token limit              |
+| `HERALD_TIMEOUT_SECONDS`    | No       | —                | Herald request timeout              |
+| `HERALD_ANTHROPIC_BASE_URL` | No       | —                | Herald custom Anthropic endpoint    |
 
-*At least one API key is required depending on the chosen provider.
+\*At least one API key is required depending on the chosen provider.
 
 ---
 

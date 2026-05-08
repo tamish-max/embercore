@@ -1,12 +1,12 @@
 ---
-title: "ADR-005: Plan-First Checkpointed Workflow"
+title: 'ADR-005: Plan-First Checkpointed Workflow'
 parent: Architecture Decisions
 ---
 
 # ADR-005: Plan-First, Human-Checkpointed Workflow
 
 **Status:** Accepted  
-**Date:** 2026-05-09  
+**Date:** 2026-05-09
 
 ## Context
 
@@ -48,6 +48,7 @@ Plans are validated (`plan.Validate`) and topologically sorted (`plan.TopoSort` 
 ### Phase 2: Human review
 
 Before execution, the generated plan can be:
+
 - Inspected via `embercore status <plan-id>`
 - Saved to disk as YAML (`--output` flag)
 - Modified by hand before running
@@ -63,6 +64,7 @@ type CheckpointHandler func(step plan.Step, output string) (approved bool, feedb
 ```
 
 At each checkpoint:
+
 1. Hermes pauses execution and presents the step output
 2. The handler (interactive stdin prompt or MCP `request_approval` tool) asks for human approval
 3. If approved → execution continues to the next step
@@ -96,6 +98,7 @@ embercore resume <run-id>
 ## Consequences
 
 **Benefits:**
+
 - Humans remain in the loop for brand-sensitive decisions
 - Plans are inspectable, editable, and auditable before execution
 - Pause/resume enables async workflows (start a run, review checkpoints later)
@@ -103,12 +106,14 @@ embercore resume <run-id>
 - Plan specs are portable YAML — can be version-controlled, shared, templated
 
 **Trade-offs:**
+
 - Slower end-to-end execution compared to autonomous mode (by design)
 - Checkpoint approvals create a blocking dependency on human availability
 - Pause/resume adds state management complexity (SQLite + filesystem state)
 - No auto-approval mode yet for trusted/low-risk workflows (planned for future)
 
 **Related decisions:**
+
 - [ADR-002](./adr-002-pure-go-sqlite.md) — SQLite stores plan and checkpoint state
 - [ADR-004](./adr-004-greek-god-agent-naming.md) — Athena plans, Hermes executes, Hestia persists
 - [ADR-007](./adr-007-shared-plan-package.md) — The shared `plan/` package defines the plan spec types

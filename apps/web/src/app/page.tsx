@@ -97,18 +97,25 @@ export default function Dashboard() {
           <h2 className="text-lg font-semibold text-text-heading mb-4">Recent Activity</h2>
           <div className="space-y-3">
             {recentActivity.slice(0, 5).map((a) => {
-              const icon = a.type === 'plan' ? '📋' : a.type === 'run' ? '▶️' : a.type === 'checkpoint' ? '🏁' : '🤖';
+              const icon =
+                a.type === 'plan'
+                  ? '📋'
+                  : a.type === 'run'
+                    ? '▶️'
+                    : a.type === 'checkpoint'
+                      ? '🏁'
+                      : '🤖';
               return (
-              <div
-                key={a.id}
-                className="flex items-start gap-3 rounded-md bg-dark-surface border border-border p-3"
-              >
-                <span className="text-lg mt-0.5">{icon}</span>
-                <div className="flex-1 min-w-0">
-                  <p className="text-text-body text-sm">{a.message}</p>
-                  <p className="text-text-muted text-xs mt-0.5">{a.timestamp}</p>
+                <div
+                  key={a.id}
+                  className="flex items-start gap-3 rounded-md bg-dark-surface border border-border p-3"
+                >
+                  <span className="text-lg mt-0.5">{icon}</span>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-text-body text-sm">{a.message}</p>
+                    <p className="text-text-muted text-xs mt-0.5">{a.timestamp}</p>
+                  </div>
                 </div>
-              </div>
               );
             })}
           </div>

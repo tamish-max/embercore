@@ -1,7 +1,7 @@
 ---
 title: MCP Integration
 nav_order: 4
-description: "Using Embercore as an MCP server with Claude Desktop, Cursor, and other clients."
+description: 'Using Embercore as an MCP server with Claude Desktop, Cursor, and other clients.'
 ---
 
 # MCP Integration Guide
@@ -20,10 +20,10 @@ The Model Context Protocol is an open standard that lets AI assistants call exte
 
 The engine binary (`embercore-engine` / `main.go`) starts an MCP server that registers 8 tools. It supports two transports:
 
-| Transport | Flag | Use Case |
-|-----------|------|----------|
-| **stdio** | (default) | Local clients: Claude Desktop, Cursor, VS Code |
-| **Streamable HTTP** | `-http -addr :8080` | Remote / cloud: Claude.ai, shared servers |
+| Transport           | Flag                | Use Case                                       |
+| ------------------- | ------------------- | ---------------------------------------------- |
+| **stdio**           | (default)           | Local clients: Claude Desktop, Cursor, VS Code |
+| **Streamable HTTP** | `-http -addr :8080` | Remote / cloud: Claude.ai, shared servers      |
 
 In **stdio mode**, the client launches the `embercore-engine` process and communicates over stdin/stdout.
 
@@ -37,10 +37,10 @@ In **HTTP mode**, the server listens on the specified address and exposes the MC
 
 Run the full multi-agent product launch pipeline end-to-end.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `brief_path` | string | No | Path to brief file (default: `./product_brief.md`) |
-| `resume` | boolean | No | Force resume from last stage (default: true if session exists) |
+| Parameter    | Type    | Required | Description                                                    |
+| ------------ | ------- | -------- | -------------------------------------------------------------- |
+| `brief_path` | string  | No       | Path to brief file (default: `./product_brief.md`)             |
+| `resume`     | boolean | No       | Force resume from last stage (default: true if session exists) |
 
 Orchestrates: PM Plan → Research → Brand → UX → GTM → Assemble. Auto-resumes from the last completed stage if called again after a crash. All outputs written to `./output/`.
 
@@ -50,9 +50,9 @@ Orchestrates: PM Plan → Research → Brand → UX → GTM → Assemble. Auto-r
 
 PM Agent reads the product brief and writes a focused brief for the Research agent.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `brief_path` | string | No | Path to brief file (default: `./product_brief.md`) |
+| Parameter    | Type   | Required | Description                                        |
+| ------------ | ------ | -------- | -------------------------------------------------- |
+| `brief_path` | string | No       | Path to brief file (default: `./product_brief.md`) |
 
 **Run this first** if using individual tools instead of `run_workflow`.
 
@@ -62,9 +62,9 @@ PM Agent reads the product brief and writes a focused brief for the Research age
 
 Market research, ICP classification, competitor analysis. Uses web search.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `extra_notes` | string | No | Notes from a prior iterate decision to incorporate |
+| Parameter     | Type   | Required | Description                                        |
+| ------------- | ------ | -------- | -------------------------------------------------- |
+| `extra_notes` | string | No       | Notes from a prior iterate decision to incorporate |
 
 Reads `pm_brief_for_agent1.md` from `./output/`. Writes `01_research.md`.
 
@@ -74,9 +74,9 @@ Reads `pm_brief_for_agent1.md` from `./output/`. Writes `01_research.md`.
 
 Positioning statement, brand voice, messaging pillars.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `extra_notes` | string | No | Iteration notes |
+| Parameter     | Type   | Required | Description     |
+| ------------- | ------ | -------- | --------------- |
+| `extra_notes` | string | No       | Iteration notes |
 
 Reads `01_research.md`. Writes `02_brand_messaging.md`.
 
@@ -86,9 +86,9 @@ Reads `01_research.md`. Writes `02_brand_messaging.md`.
 
 Wireframe briefs, screen list, user flows, image-prototype prompts.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `extra_notes` | string | No | Iteration notes |
+| Parameter     | Type   | Required | Description     |
+| ------------- | ------ | -------- | --------------- |
+| `extra_notes` | string | No       | Iteration notes |
 
 Writes `03_ux.md`.
 
@@ -98,9 +98,9 @@ Writes `03_ux.md`.
 
 Social media (4a) and B2B outreach (4b) run in parallel via goroutines.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `extra_notes` | string | No | Iteration notes |
+| Parameter     | Type   | Required | Description     |
+| ------------- | ------ | -------- | --------------- |
+| `extra_notes` | string | No       | Iteration notes |
 
 Writes `04_go_to_market.md`.
 
@@ -110,11 +110,11 @@ Writes `04_go_to_market.md`.
 
 Present a stage summary to the human and wait for their approve/iterate decision.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `checkpoint` | string | **Yes** | Stage identifier: `H1`, `H2`, `H3`, or `H4` |
-| `summary` | string | **Yes** | PM Agent summary — 5 to 10 bullets |
-| `questions` | string[] | **Yes** | 2–3 specific questions for the human |
+| Parameter    | Type     | Required | Description                                 |
+| ------------ | -------- | -------- | ------------------------------------------- |
+| `checkpoint` | string   | **Yes**  | Stage identifier: `H1`, `H2`, `H3`, or `H4` |
+| `summary`    | string   | **Yes**  | PM Agent summary — 5 to 10 bullets          |
+| `questions`  | string[] | **Yes**  | 2–3 specific questions for the human        |
 
 Blocks until input is received. In HTTP mode (non-TTY stdin), auto-approves.
 
@@ -124,9 +124,9 @@ Blocks until input is received. In HTTP mode (non-TTY stdin), auto-approves.
 
 PM Agent assembles all stage outputs into `final_product_plan.md`.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `product_name` | string | No | Optional product name for the title |
+| Parameter      | Type   | Required | Description                         |
+| -------------- | ------ | -------- | ----------------------------------- |
+| `product_name` | string | No       | Optional product name for the title |
 
 Call after the last checkpoint (`H4`) is approved.
 
@@ -251,6 +251,7 @@ Once configured, you can interact naturally:
 **You:** "I'm launching a B2B analytics SaaS. Create a product brief file and run the full Embercore pipeline."
 
 Claude will:
+
 1. Write a `product_brief.md` file
 2. Call `run_workflow` to start the pipeline
 3. At each checkpoint (`request_approval`), present you with a summary and questions

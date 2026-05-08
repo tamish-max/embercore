@@ -28,7 +28,10 @@ export default function PlanDetailPage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <Link href="/plans" className="text-sm text-text-muted hover:text-ember transition-colors">
+          <Link
+            href="/plans"
+            className="text-sm text-text-muted hover:text-ember transition-colors"
+          >
             ← Back to Plans
           </Link>
           <div className="flex items-center gap-3 mt-2">
@@ -99,7 +102,9 @@ function StepCard({
           <div className="flex items-center gap-2">
             <span className="text-sm font-medium text-text-heading truncate">{step.name}</span>
             {step.checkpoint && (
-              <span className="text-xs text-blue-400" title="Checkpoint — requires approval">⏸</span>
+              <span className="text-xs text-blue-400" title="Checkpoint — requires approval">
+                ⏸
+              </span>
             )}
           </div>
           <div className="flex items-center gap-2 mt-0.5">
@@ -182,7 +187,10 @@ function StepDetail({ step }: { step: Step }) {
             </label>
             <div className="flex flex-wrap gap-1">
               {step.dependsOn.map((dep) => (
-                <span key={dep} className="text-xs bg-navy-deep border border-border rounded px-2 py-0.5 text-text-muted">
+                <span
+                  key={dep}
+                  className="text-xs bg-navy-deep border border-border rounded px-2 py-0.5 text-text-muted"
+                >
                   {dep}
                 </span>
               ))}
@@ -227,7 +235,13 @@ function StepStatusIcon({ status }: { status: string }) {
     case 'completed':
       return (
         <div className={`${baseClasses} border-emerald-500 bg-emerald-500/20`}>
-          <svg className="w-3 h-3 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+          <svg
+            className="w-3 h-3 text-emerald-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={3}
+          >
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
@@ -241,7 +255,13 @@ function StepStatusIcon({ status }: { status: string }) {
     case 'failed':
       return (
         <div className={`${baseClasses} border-red-500 bg-red-500/20`}>
-          <svg className="w-3 h-3 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+          <svg
+            className="w-3 h-3 text-red-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={3}
+          >
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </div>
@@ -260,7 +280,9 @@ function StepStatusBadge({ status }: { status: string }) {
     skipped: 'bg-gray-500/20 text-gray-500',
   };
   return (
-    <span className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${styles[status] ?? styles.pending}`}>
+    <span
+      className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${styles[status] ?? styles.pending}`}
+    >
       {status}
     </span>
   );
@@ -275,7 +297,9 @@ function StatusBadge({ status }: { status: string }) {
     failed: 'bg-red-500/20 text-red-400',
   };
   return (
-    <span className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${styles[status] ?? styles.draft}`}>
+    <span
+      className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${styles[status] ?? styles.draft}`}
+    >
       {status}
     </span>
   );

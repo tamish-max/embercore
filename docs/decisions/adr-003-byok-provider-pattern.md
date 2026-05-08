@@ -1,12 +1,12 @@
 ---
-title: "ADR-003: BYOK Provider Pattern"
+title: 'ADR-003: BYOK Provider Pattern'
 parent: Architecture Decisions
 ---
 
 # ADR-003: BYOK Provider Pattern
 
 **Status:** Accepted  
-**Date:** 2026-05-09  
+**Date:** 2026-05-09
 
 ## Context
 
@@ -35,13 +35,13 @@ All agents accept a `Provider` via the `WithProvider` functional option (see [AD
 
 `NewFromEnv()` constructs the appropriate provider from environment variables:
 
-| Variable | Purpose | Default |
-|----------|---------|---------|
-| `EMBERCORE_PROVIDER` | Select backend (`anthropic` or `openai`) | `anthropic` |
-| `ANTHROPIC_API_KEY` | Anthropic API authentication | — |
-| `OPENAI_API_KEY` | OpenAI API authentication | — |
-| `EMBERCORE_MODEL` | Override the default model | Provider-specific |
-| `OPENAI_BASE_URL` | Custom endpoint for OpenAI-compatible APIs | OpenAI default |
+| Variable             | Purpose                                    | Default           |
+| -------------------- | ------------------------------------------ | ----------------- |
+| `EMBERCORE_PROVIDER` | Select backend (`anthropic` or `openai`)   | `anthropic`       |
+| `ANTHROPIC_API_KEY`  | Anthropic API authentication               | —                 |
+| `OPENAI_API_KEY`     | OpenAI API authentication                  | —                 |
+| `EMBERCORE_MODEL`    | Override the default model                 | Provider-specific |
+| `OPENAI_BASE_URL`    | Custom endpoint for OpenAI-compatible APIs | OpenAI default    |
 
 ### Custom base URL support
 
@@ -56,14 +56,15 @@ The Anthropic provider also supports `HERALD_ANTHROPIC_BASE_URL` for proxied/sel
 
 ### Default models
 
-| Provider | Default Model |
-|----------|---------------|
-| Anthropic | `claude-sonnet-4-20250514` |
-| OpenAI | Determined by `EMBERCORE_MODEL` |
+| Provider  | Default Model                   |
+| --------- | ------------------------------- |
+| Anthropic | `claude-sonnet-4-20250514`      |
+| OpenAI    | Determined by `EMBERCORE_MODEL` |
 
 ## Consequences
 
 **Benefits:**
+
 - Zero billing liability for the project — users pay their own LLM costs
 - Users can choose the best provider/model for their use case
 - Local model support (Ollama, LM Studio) enables fully offline operation
@@ -71,10 +72,12 @@ The Anthropic provider also supports `HERALD_ANTHROPIC_BASE_URL` for proxied/sel
 - Environment variables are the standard secret-management pattern for CLI tools
 
 **Trade-offs:**
+
 - Higher onboarding friction — users must obtain and configure API keys before first use
 - Provider-specific behavior differences (token limits, function calling support) must be handled gracefully
 - No centralized usage analytics or cost tracking across the user base
 
 **Related decisions:**
+
 - [ADR-008](./adr-008-functional-options-pattern.md) — `WithProvider` is how agents receive their provider
 - [ADR-001](./adr-001-go-nextjs-monorepo.md) — Environment variable configuration aligns with the single-binary distribution model

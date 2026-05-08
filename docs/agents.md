@@ -68,33 +68,33 @@ type PlanOpts struct {
 
 The top-level plan schema matching the YAML format used across all Embercore plans.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `Name` | `string` | Human-readable plan name |
-| `Version` | `string` | Schema version |
-| `Description` | `string` | What this plan does |
-| `AgentsUsed` | `[]string` | Agents referenced in checkpoints |
-| `Inputs` | `[]InputSpec` | Runtime parameters the plan requires |
-| `Checkpoints` | `[]StepSpec` | Ordered execution steps |
+| Field         | Type          | Description                          |
+| ------------- | ------------- | ------------------------------------ |
+| `Name`        | `string`      | Human-readable plan name             |
+| `Version`     | `string`      | Schema version                       |
+| `Description` | `string`      | What this plan does                  |
+| `AgentsUsed`  | `[]string`    | Agents referenced in checkpoints     |
+| `Inputs`      | `[]InputSpec` | Runtime parameters the plan requires |
+| `Checkpoints` | `[]StepSpec`  | Ordered execution steps              |
 
 #### `InputSpec`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `Name` | `string` | Parameter name |
-| `Type` | `string` | Data type (e.g. `"string"`, `"file"`) |
-| `Required` | `bool` | Whether the input is mandatory |
-| `Description` | `string` | What this input is for |
+| Field         | Type     | Description                           |
+| ------------- | -------- | ------------------------------------- |
+| `Name`        | `string` | Parameter name                        |
+| `Type`        | `string` | Data type (e.g. `"string"`, `"file"`) |
+| `Required`    | `bool`   | Whether the input is mandatory        |
+| `Description` | `string` | What this input is for                |
 
 #### `StepSpec`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `ID` | `string` | Unique step identifier |
-| `Agent` | `string` | Agent name (must be in `KnownAgents`) |
-| `Action` | `string` | What the agent should do |
+| Field       | Type       | Description                           |
+| ----------- | ---------- | ------------------------------------- |
+| `ID`        | `string`   | Unique step identifier                |
+| `Agent`     | `string`   | Agent name (must be in `KnownAgents`) |
+| `Action`    | `string`   | What the agent should do              |
 | `DependsOn` | `[]string` | IDs of steps that must complete first |
-| `Outputs` | `[]string` | Expected output artifacts |
+| `Outputs`   | `[]string` | Expected output artifacts             |
 
 #### `KnownAgents`
 
@@ -183,30 +183,30 @@ func (h *Hermes) WithCheckpointHandler(handler CheckpointHandler) *Hermes
 
 #### `ExecOpts`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `AutoApprove` | `bool` | Skip checkpoint approval prompts |
-| `PlanID` | `string` | Existing plan ID (if already persisted) |
-| `InputData` | `map[string]interface{}` | Runtime inputs for plan parameters |
+| Field         | Type                     | Description                             |
+| ------------- | ------------------------ | --------------------------------------- |
+| `AutoApprove` | `bool`                   | Skip checkpoint approval prompts        |
+| `PlanID`      | `string`                 | Existing plan ID (if already persisted) |
+| `InputData`   | `map[string]interface{}` | Runtime inputs for plan parameters      |
 
 #### `ExecResult`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `RunID` | `string` | UUID of this execution run |
-| `Status` | `string` | `"completed"`, `"paused"`, or `"failed"` |
-| `Steps` | `[]StepResult` | Per-step results |
-| `Error` | `error` | Error details if failed |
+| Field    | Type           | Description                              |
+| -------- | -------------- | ---------------------------------------- |
+| `RunID`  | `string`       | UUID of this execution run               |
+| `Status` | `string`       | `"completed"`, `"paused"`, or `"failed"` |
+| `Steps`  | `[]StepResult` | Per-step results                         |
+| `Error`  | `error`        | Error details if failed                  |
 
 #### `StepResult`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `StepID` | `string` | ID of the executed step |
-| `Agent` | `string` | Agent that ran the step |
-| `Status` | `string` | `"completed"`, `"failed"`, or `"skipped"` |
-| `Output` | `string` | Agent output content |
-| `Elapsed` | `time.Duration` | Wall-clock execution time |
+| Field     | Type            | Description                               |
+| --------- | --------------- | ----------------------------------------- |
+| `StepID`  | `string`        | ID of the executed step                   |
+| `Agent`   | `string`        | Agent that ran the step                   |
+| `Status`  | `string`        | `"completed"`, `"failed"`, or `"skipped"` |
+| `Output`  | `string`        | Agent output content                      |
+| `Elapsed` | `time.Duration` | Wall-clock execution time                 |
 
 #### `CheckpointHandler`
 
@@ -321,63 +321,63 @@ func WithModel(m string) Option
 
 #### `ContentType`
 
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `TypeBlog` | `"blog"` | Blog post |
-| `TypeEmail` | `"email"` | Email body |
-| `TypeSocial` | `"social"` | Social media post |
-| `TypeHeadline` | `"headline"` | Headline / tagline |
-| `TypeAd` | `"ad"` | Advertisement copy |
-| `TypeLanding` | `"landing-page"` | Landing page content |
-| `TypeNewsletter` | `"newsletter"` | Newsletter edition |
+| Constant         | Value            | Description          |
+| ---------------- | ---------------- | -------------------- |
+| `TypeBlog`       | `"blog"`         | Blog post            |
+| `TypeEmail`      | `"email"`        | Email body           |
+| `TypeSocial`     | `"social"`       | Social media post    |
+| `TypeHeadline`   | `"headline"`     | Headline / tagline   |
+| `TypeAd`         | `"ad"`           | Advertisement copy   |
+| `TypeLanding`    | `"landing-page"` | Landing page content |
+| `TypeNewsletter` | `"newsletter"`   | Newsletter edition   |
 
 #### `CopyRequest`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `Type` | `ContentType` | Kind of content to generate |
-| `Brief` | `string` | What to write about |
-| `Tone` | `string` | `"professional"`, `"casual"`, `"playful"`, `"urgent"`, `"inspirational"` |
-| `Audience` | `string` | Target audience description |
-| `Constraints` | `Constraints` | Word count, format, platform, SEO |
-| `Context` | `[]string` | Additional context or reference material |
+| Field         | Type          | Description                                                              |
+| ------------- | ------------- | ------------------------------------------------------------------------ |
+| `Type`        | `ContentType` | Kind of content to generate                                              |
+| `Brief`       | `string`      | What to write about                                                      |
+| `Tone`        | `string`      | `"professional"`, `"casual"`, `"playful"`, `"urgent"`, `"inspirational"` |
+| `Audience`    | `string`      | Target audience description                                              |
+| `Constraints` | `Constraints` | Word count, format, platform, SEO                                        |
+| `Context`     | `[]string`    | Additional context or reference material                                 |
 
 #### `Constraints`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `MaxWords` | `int` | Maximum word count |
-| `MinWords` | `int` | Minimum word count |
-| `Platform` | `string` | `"twitter"`, `"linkedin"`, `"instagram"`, `"facebook"` |
-| `Format` | `string` | `"markdown"`, `"html"`, `"plain"` |
-| `Keywords` | `[]string` | SEO keywords to include |
-| `CTAText` | `string` | Call-to-action text |
+| Field      | Type       | Description                                            |
+| ---------- | ---------- | ------------------------------------------------------ |
+| `MaxWords` | `int`      | Maximum word count                                     |
+| `MinWords` | `int`      | Minimum word count                                     |
+| `Platform` | `string`   | `"twitter"`, `"linkedin"`, `"instagram"`, `"facebook"` |
+| `Format`   | `string`   | `"markdown"`, `"html"`, `"plain"`                      |
+| `Keywords` | `[]string` | SEO keywords to include                                |
+| `CTAText`  | `string`   | Call-to-action text                                    |
 
 #### `CopyResult`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `Content` | `string` | Generated copy |
-| `Type` | `ContentType` | Content type used |
-| `WordCount` | `int` | Word count of output |
-| `Metadata` | `CopyMetadata` | Quality signals |
-| `Variants` | `[]Variant` | Alternative versions (social/ad types) |
+| Field       | Type           | Description                            |
+| ----------- | -------------- | -------------------------------------- |
+| `Content`   | `string`       | Generated copy                         |
+| `Type`      | `ContentType`  | Content type used                      |
+| `WordCount` | `int`          | Word count of output                   |
+| `Metadata`  | `CopyMetadata` | Quality signals                        |
+| `Variants`  | `[]Variant`    | Alternative versions (social/ad types) |
 
 #### `CopyMetadata`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `Tone` | `string` | Detected tone |
-| `ReadingLevel` | `string` | `"easy"`, `"moderate"`, `"advanced"` |
-| `SEOScore` | `int` | 0–100 based on keyword inclusion |
-| `Suggestions` | `[]string` | Improvement suggestions |
+| Field          | Type       | Description                          |
+| -------------- | ---------- | ------------------------------------ |
+| `Tone`         | `string`   | Detected tone                        |
+| `ReadingLevel` | `string`   | `"easy"`, `"moderate"`, `"advanced"` |
+| `SEOScore`     | `int`      | 0–100 based on keyword inclusion     |
+| `Suggestions`  | `[]string` | Improvement suggestions              |
 
 #### `Variant`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `Label` | `string` | e.g. `"shorter"`, `"more casual"`, `"with emoji"` |
-| `Content` | `string` | Alternative content |
+| Field     | Type     | Description                                       |
+| --------- | -------- | ------------------------------------------------- |
+| `Label`   | `string` | e.g. `"shorter"`, `"more casual"`, `"with emoji"` |
+| `Content` | `string` | Alternative content                               |
 
 ### Example
 
@@ -471,71 +471,71 @@ func WithRunID(id string) Option
 
 #### `OutputType`
 
-| Constant | Value | Description |
-|----------|-------|-------------|
-| `TypeEmailHTML` | `"email-html"` | HTML email |
-| `TypeBlogPost` | `"blog-post"` | Formatted blog post |
-| `TypeSocialPack` | `"social-pack"` | Multi-platform social package |
-| `TypeCampaignKit` | `"campaign-kit"` | Bundle of multiple deliverables |
-| `TypeLandingPage` | `"landing-page"` | Landing page HTML |
-| `TypeNewsletterHTML` | `"newsletter-html"` | Newsletter HTML |
+| Constant             | Value               | Description                     |
+| -------------------- | ------------------- | ------------------------------- |
+| `TypeEmailHTML`      | `"email-html"`      | HTML email                      |
+| `TypeBlogPost`       | `"blog-post"`       | Formatted blog post             |
+| `TypeSocialPack`     | `"social-pack"`     | Multi-platform social package   |
+| `TypeCampaignKit`    | `"campaign-kit"`    | Bundle of multiple deliverables |
+| `TypeLandingPage`    | `"landing-page"`    | Landing page HTML               |
+| `TypeNewsletterHTML` | `"newsletter-html"` | Newsletter HTML                 |
 
 #### `OutputFormat`
 
-| Constant | Value |
-|----------|-------|
-| `FormatHTML` | `"html"` |
-| `FormatMarkdown` | `"markdown"` |
+| Constant          | Value         |
+| ----------------- | ------------- |
+| `FormatHTML`      | `"html"`      |
+| `FormatMarkdown`  | `"markdown"`  |
 | `FormatPlaintext` | `"plaintext"` |
-| `FormatJSON` | `"json"` |
+| `FormatJSON`      | `"json"`      |
 
 #### `BuildRequest`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `Type` | `OutputType` | Kind of deliverable to build |
-| `Content` | `map[string]string` | Keyed content pieces (e.g. `"headline"`, `"body"`) |
-| `Template` | `string` | Optional named template |
-| `Format` | `OutputFormat` | Output format override |
-| `Assets` | `[]Asset` | Images, attachments, logos |
-| `Config` | `BuildConfig` | Assembly configuration |
+| Field      | Type                | Description                                        |
+| ---------- | ------------------- | -------------------------------------------------- |
+| `Type`     | `OutputType`        | Kind of deliverable to build                       |
+| `Content`  | `map[string]string` | Keyed content pieces (e.g. `"headline"`, `"body"`) |
+| `Template` | `string`            | Optional named template                            |
+| `Format`   | `OutputFormat`      | Output format override                             |
+| `Assets`   | `[]Asset`           | Images, attachments, logos                         |
+| `Config`   | `BuildConfig`       | Assembly configuration                             |
 
 #### `BuildConfig`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `Brand` | `BrandKit` | Brand identity values |
-| `Responsive` | `bool` | Generate responsive HTML |
-| `Inline` | `bool` | Inline CSS (for email clients) |
-| `MinifyHTML` | `bool` | Minify output HTML |
+| Field        | Type       | Description                    |
+| ------------ | ---------- | ------------------------------ |
+| `Brand`      | `BrandKit` | Brand identity values          |
+| `Responsive` | `bool`     | Generate responsive HTML       |
+| `Inline`     | `bool`     | Inline CSS (for email clients) |
+| `MinifyHTML` | `bool`     | Minify output HTML             |
 
 #### `BrandKit`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `PrimaryColor` | `string` | Primary brand colour |
-| `SecondaryColor` | `string` | Secondary brand colour |
-| `FontFamily` | `string` | CSS font family |
-| `LogoURL` | `string` | URL to logo image |
-| `CompanyName` | `string` | Company name for footer |
-| `FooterText` | `string` | Custom footer text |
+| Field            | Type     | Description             |
+| ---------------- | -------- | ----------------------- |
+| `PrimaryColor`   | `string` | Primary brand colour    |
+| `SecondaryColor` | `string` | Secondary brand colour  |
+| `FontFamily`     | `string` | CSS font family         |
+| `LogoURL`        | `string` | URL to logo image       |
+| `CompanyName`    | `string` | Company name for footer |
+| `FooterText`     | `string` | Custom footer text      |
 
 #### `BuildResult`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `Output` | `string` | Assembled content |
-| `Format` | `OutputFormat` | Output format |
-| `Type` | `OutputType` | Deliverable type |
+| Field       | Type            | Description                   |
+| ----------- | --------------- | ----------------------------- |
+| `Output`    | `string`        | Assembled content             |
+| `Format`    | `OutputFormat`  | Output format                 |
+| `Type`      | `OutputType`    | Deliverable type              |
 | `Artifacts` | `[]ArtifactRef` | Persisted artifact references |
-| `Warnings` | `[]string` | Any issues during assembly |
+| `Warnings`  | `[]string`      | Any issues during assembly    |
 
 #### Built-in templates
 
-| Template Name | Output Type | Format |
-|---------------|-------------|--------|
-| `"email-basic"` | `email-html` | HTML |
-| `"blog-standard"` | `blog-post` | Markdown |
+| Template Name     | Output Type   | Format    |
+| ----------------- | ------------- | --------- |
+| `"email-basic"`   | `email-html`  | HTML      |
+| `"blog-standard"` | `blog-post`   | Markdown  |
 | `"social-thread"` | `social-pack` | Plaintext |
 
 ### Example

@@ -1,12 +1,12 @@
 ---
-title: "ADR-006: MCP as Integration Protocol"
+title: 'ADR-006: MCP as Integration Protocol'
 parent: Architecture Decisions
 ---
 
 # ADR-006: MCP as Integration Protocol
 
 **Status:** Accepted  
-**Date:** 2026-05-09  
+**Date:** 2026-05-09
 
 ## Context
 
@@ -36,16 +36,16 @@ The engine binary supports two modes (`main.go`):
 
 The engine registers 8 MCP tools in `buildServer()`:
 
-| Tool | Purpose | Handler |
-|------|---------|---------|
-| `run_workflow` | Execute a full plan-first workflow | `tools/run_workflow.go` |
-| `pm_plan` | Generate a marketing plan via Athena | `tools/pm_plan.go` |
-| `run_research` | Execute a research task | `tools/run_research.go` |
-| `run_brand` | Execute brand/positioning work | `tools/run_brand.go` |
-| `run_ux` | Execute UX-related tasks | `tools/run_ux.go` |
-| `run_gtm` | Execute go-to-market tasks | `tools/run_gtm.go` |
-| `request_approval` | Checkpoint approval gate | `tools/request_approval.go` |
-| `assemble_plan` | Assemble outputs into final artifacts | `tools/assemble_plan.go` |
+| Tool               | Purpose                               | Handler                     |
+| ------------------ | ------------------------------------- | --------------------------- |
+| `run_workflow`     | Execute a full plan-first workflow    | `tools/run_workflow.go`     |
+| `pm_plan`          | Generate a marketing plan via Athena  | `tools/pm_plan.go`          |
+| `run_research`     | Execute a research task               | `tools/run_research.go`     |
+| `run_brand`        | Execute brand/positioning work        | `tools/run_brand.go`        |
+| `run_ux`           | Execute UX-related tasks              | `tools/run_ux.go`           |
+| `run_gtm`          | Execute go-to-market tasks            | `tools/run_gtm.go`          |
+| `request_approval` | Checkpoint approval gate              | `tools/request_approval.go` |
+| `assemble_plan`    | Assemble outputs into final artifacts | `tools/assemble_plan.go`    |
 
 Each tool is a self-contained handler that receives structured input, invokes the appropriate agent(s), and returns structured output — all over JSON-RPC.
 
@@ -57,6 +57,7 @@ Each tool is a self-contained handler that receives structured input, invokes th
 ## Consequences
 
 **Benefits:**
+
 - **Universal compatibility** — Any MCP-aware AI assistant (Claude, Cursor, Windsurf, custom agents) can invoke Embercore tools without custom integration code
 - **Zero configuration** — stdio transport requires no port binding, service discovery, or network setup
 - **Single binary** — The MCP server is the engine binary itself, no sidecar needed
@@ -64,11 +65,13 @@ Each tool is a self-contained handler that receives structured input, invokes th
 - **Progressive enhancement** — HTTP mode adds web dashboard support without changing the tool interface
 
 **Trade-offs:**
+
 - MCP is an emerging protocol — ecosystem is growing but not yet ubiquitous
 - stdio transport is inherently single-client (one process ↔ one engine)
 - Debugging stdio is harder than inspecting HTTP requests (mitigated by stderr logging)
 - Tool interface is less discoverable than a REST API with OpenAPI docs
 
 **Related decisions:**
+
 - [ADR-001](./adr-001-go-nextjs-monorepo.md) — The static Go binary is the MCP server
 - [ADR-005](./adr-005-plan-first-checkpointed-workflow.md) — `request_approval` tool implements the checkpoint pattern over MCP

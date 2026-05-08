@@ -32,15 +32,20 @@ export default function SetupPage() {
       <p className="text-ink-soft text-[15px] mb-6 leading-relaxed">
         Stored in your browser&apos;s localStorage only. Sent to the local Embercore engine on every
         run, never written to disk by us. Clear it any time. Get a key at{' '}
-        <a className="underline" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">
+        <a
+          className="underline"
+          href="https://console.anthropic.com/settings/keys"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           console.anthropic.com
         </a>
         .
       </p>
       <div className="banner banner-warn mb-6" role="note">
         <strong className="font-medium">Security note —</strong> localStorage is readable by any
-        script on this origin. Only use Embercore on <code className="font-mono">localhost</code>, and
-        rotate the key if you ever paste it into an untrusted browser.
+        script on this origin. Only use Embercore on <code className="font-mono">localhost</code>,
+        and rotate the key if you ever paste it into an untrusted browser.
       </div>
       <input
         type="password"

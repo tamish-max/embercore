@@ -1,7 +1,7 @@
 ---
 title: Quick Start
 nav_order: 1
-description: "Install Embercore and generate your first marketing plan."
+description: 'Install Embercore and generate your first marketing plan.'
 ---
 
 # Getting Started
@@ -14,12 +14,12 @@ This guide walks you through installing Embercore, generating your first marketi
 
 ## Prerequisites
 
-| Tool | Version | Why |
-|------|---------|-----|
-| [Go](https://go.dev/dl/) | 1.23+ | Builds the engine binary |
+| Tool                           | Version            | Why                        |
+| ------------------------------ | ------------------ | -------------------------- |
+| [Go](https://go.dev/dl/)       | 1.23+              | Builds the engine binary   |
 | [Node.js](https://nodejs.org/) | 20+ (see `.nvmrc`) | Runs the Next.js dashboard |
-| [pnpm](https://pnpm.io/) | 9+ | Workspace package manager |
-| Git | any | Clone the repo |
+| [pnpm](https://pnpm.io/)       | 9+                 | Workspace package manager  |
+| Git                            | any                | Clone the repo             |
 
 You also need an API key from at least one supported provider:
 
@@ -85,15 +85,15 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 ### Environment variable reference
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `ANTHROPIC_API_KEY` | Yes (if Anthropic) | — | Anthropic API key |
-| `OPENAI_API_KEY` | Yes (if OpenAI) | — | OpenAI API key |
-| `EMBERCORE_PROVIDER` | No | `anthropic` | Provider to use: `anthropic` or `openai` |
-| `EMBERCORE_MODEL` | No | Provider default | Override the LLM model |
-| `OPENAI_BASE_URL` | No | — | Custom base URL for OpenAI-compatible APIs |
-| `CHECKPOINT_TIMEOUT_MINUTES` | No | — | Timeout for checkpoint approval |
-| `MAX_ITERATIONS_PER_STAGE` | No | — | Max iteration loops per stage |
+| Variable                     | Required           | Default          | Description                                |
+| ---------------------------- | ------------------ | ---------------- | ------------------------------------------ |
+| `ANTHROPIC_API_KEY`          | Yes (if Anthropic) | —                | Anthropic API key                          |
+| `OPENAI_API_KEY`             | Yes (if OpenAI)    | —                | OpenAI API key                             |
+| `EMBERCORE_PROVIDER`         | No                 | `anthropic`      | Provider to use: `anthropic` or `openai`   |
+| `EMBERCORE_MODEL`            | No                 | Provider default | Override the LLM model                     |
+| `OPENAI_BASE_URL`            | No                 | —                | Custom base URL for OpenAI-compatible APIs |
+| `CHECKPOINT_TIMEOUT_MINUTES` | No                 | —                | Timeout for checkpoint approval            |
+| `MAX_ITERATIONS_PER_STAGE`   | No                 | —                | Max iteration loops per stage              |
 
 ---
 
@@ -113,12 +113,12 @@ Plan saved: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
 ### Plan command flags
 
-| Flag | Description |
-|------|-------------|
-| `--model <model>` | Override the LLM model |
-| `--provider <name>` | Use `anthropic` or `openai` |
+| Flag                  | Description                          |
+| --------------------- | ------------------------------------ |
+| `--model <model>`     | Override the LLM model               |
+| `--provider <name>`   | Use `anthropic` or `openai`          |
 | `-o, --output <file>` | Write YAML to file instead of stdout |
-| `--no-save` | Skip persisting to the database |
+| `--no-save`           | Skip persisting to the database      |
 
 ### Save to a file
 
@@ -156,10 +156,10 @@ embercore run my-plan.yaml
 
 ### Run command flags
 
-| Flag | Description |
-|------|-------------|
-| `--auto-approve` | Skip all checkpoint prompts |
-| `--model <model>` | Override the LLM model |
+| Flag                | Description                 |
+| ------------------- | --------------------------- |
+| `--auto-approve`    | Skip all checkpoint prompts |
+| `--model <model>`   | Override the LLM model      |
 | `--provider <name>` | Use `anthropic` or `openai` |
 
 ---

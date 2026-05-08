@@ -1,7 +1,7 @@
 ---
 title: Contributing
 nav_order: 5
-description: "Development workflow and contribution guide for Embercore."
+description: 'Development workflow and contribution guide for Embercore.'
 ---
 
 # Contributing to Embercore
@@ -14,12 +14,12 @@ This guide covers the development workflow for contributing to Embercore's engin
 
 ### Prerequisites
 
-| Tool | Version | Purpose |
-|------|---------|---------|
-| Go | 1.23+ | Engine development |
-| Node.js | 20+ (see `.nvmrc`) | Web dashboard |
-| pnpm | 9+ | Package manager |
-| Anthropic API key | — | Running E2E tests |
+| Tool              | Version            | Purpose            |
+| ----------------- | ------------------ | ------------------ |
+| Go                | 1.23+              | Engine development |
+| Node.js           | 20+ (see `.nvmrc`) | Web dashboard      |
+| pnpm              | 9+                 | Package manager    |
+| Anthropic API key | —                  | Running E2E tests  |
 
 ### Clone and install
 
@@ -374,15 +374,15 @@ pnpm build               # Type-check + build
 
 Embercore uses [Conventional Commits](https://www.conventionalcommits.org/):
 
-| Prefix | When |
-|--------|------|
-| `feat:` | New user-visible functionality |
-| `fix:` | Bug fix |
-| `docs:` | Documentation changes |
-| `chore:` | Tooling, deps, CI, config |
+| Prefix      | When                                  |
+| ----------- | ------------------------------------- |
+| `feat:`     | New user-visible functionality        |
+| `fix:`      | Bug fix                               |
+| `docs:`     | Documentation changes                 |
+| `chore:`    | Tooling, deps, CI, config             |
 | `refactor:` | Code restructure, no behaviour change |
-| `test:` | Adding or fixing tests |
-| `perf:` | Measurable performance improvement |
+| `test:`     | Adding or fixing tests                |
+| `perf:`     | Measurable performance improvement    |
 
 Optional scope: `feat(web): add cancel button on plan page`
 

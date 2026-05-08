@@ -1,12 +1,12 @@
 ---
-title: "ADR-008: Functional Options Pattern"
+title: 'ADR-008: Functional Options Pattern'
 parent: Architecture Decisions
 ---
 
 # ADR-008: Functional Options Pattern for Agents
 
 **Status:** Accepted  
-**Date:** 2026-05-09  
+**Date:** 2026-05-09
 
 ## Context
 
@@ -58,13 +58,13 @@ func New(opts ...Option) *Apollo {
 
 ### Common options across agents
 
-| Option | Purpose | Used by |
-|--------|---------|---------|
-| `WithProvider(p)` | Set the LLM provider | All agents that call LLMs |
-| `WithHestia(h)` | Enable persistence | Athena, Hermes, Hephaestus, Apollo |
-| `WithModel(m)` | Override the default model | Apollo, Hephaestus |
-| `WithRunID(id)` | Associate with a specific run | Hephaestus |
-| `WithCheckpointHandler(h)` | Set checkpoint callback | Hermes |
+| Option                     | Purpose                       | Used by                            |
+| -------------------------- | ----------------------------- | ---------------------------------- |
+| `WithProvider(p)`          | Set the LLM provider          | All agents that call LLMs          |
+| `WithHestia(h)`            | Enable persistence            | Athena, Hermes, Hephaestus, Apollo |
+| `WithModel(m)`             | Override the default model    | Apollo, Hephaestus                 |
+| `WithRunID(id)`            | Associate with a specific run | Hephaestus                         |
+| `WithCheckpointHandler(h)` | Set checkpoint callback       | Hermes                             |
 
 ### Agent-specific options
 
@@ -95,6 +95,7 @@ apollo := apollo.New(
 ## Consequences
 
 **Benefits:**
+
 - Adding a new option is a non-breaking change — existing callers don't need to update
 - Options are self-documenting: `WithProvider`, `WithHestia`, `WithModel` read naturally
 - Consistent pattern across all five agents reduces cognitive load for contributors
@@ -102,10 +103,12 @@ apollo := apollo.New(
 - Pairs well with the BYOK provider pattern ([ADR-003](./adr-003-byok-provider-pattern.md)) — provider selection is injected, not hard-coded
 
 **Trade-offs:**
+
 - Each agent defines its own `Option` type — not shared across agents (intentional: agent-specific options like `WithRunID` don't apply everywhere)
 - Compile-time type safety is weaker than a struct — invalid option combinations aren't caught until runtime
 - Discoverability requires reading source or docs — IDE autocomplete shows function names but not which agent they belong to
 
 **Related decisions:**
+
 - [ADR-003](./adr-003-byok-provider-pattern.md) — `WithProvider` is the injection point for BYOK providers
 - [ADR-004](./adr-004-greek-god-agent-naming.md) — All five named agents share this pattern

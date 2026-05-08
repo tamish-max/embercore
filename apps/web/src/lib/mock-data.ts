@@ -179,7 +179,8 @@ export const plans: Plan[] = [
         dependsOn: [],
         checkpoint: false,
         status: 'completed',
-        output: 'Curated 24 links across AI, DevTools, and Open Source categories. Ranked by relevance score.',
+        output:
+          'Curated 24 links across AI, DevTools, and Open Source categories. Ranked by relevance score.',
         duration: 20,
         config: { topics: 'ai,devtools,oss', maxLinks: '30' },
       },
@@ -190,7 +191,8 @@ export const plans: Plan[] = [
         dependsOn: ['curate'],
         checkpoint: false,
         status: 'completed',
-        output: 'Generated summaries with editorial commentary for top 8 links. Tone: casual-expert.',
+        output:
+          'Generated summaries with editorial commentary for top 8 links. Tone: casual-expert.',
         duration: 18,
       },
       {

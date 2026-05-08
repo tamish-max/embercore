@@ -29,9 +29,19 @@ export function Sidebar() {
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           {open ? (
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M6 18L18 6M6 6l12 12"
+            />
           ) : (
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M4 6h16M4 12h16M4 18h16"
+            />
           )}
         </svg>
       </button>
@@ -55,7 +65,9 @@ export function Sidebar() {
           <span className="text-2xl">🔥</span>
           <div>
             <span className="font-bold text-text-heading text-base tracking-tight">Embercore</span>
-            <span className="text-[10px] text-text-muted ml-2 font-mono uppercase tracking-wider">v0.1</span>
+            <span className="text-[10px] text-text-muted ml-2 font-mono uppercase tracking-wider">
+              v0.1
+            </span>
           </div>
         </div>
 

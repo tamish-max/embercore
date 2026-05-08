@@ -1,12 +1,12 @@
 ---
-title: "ADR-001: Go + Next.js Monorepo"
+title: 'ADR-001: Go + Next.js Monorepo'
 parent: Architecture Decisions
 ---
 
 # ADR-001: Go + Next.js Monorepo
 
 **Status:** Accepted  
-**Date:** 2026-05-09  
+**Date:** 2026-05-09
 
 ## Context
 
@@ -41,16 +41,19 @@ We needed to choose languages/frameworks for each component and decide whether t
 ## Consequences
 
 **Benefits:**
+
 - Single `git clone` gives contributors the full system
 - Go engine can be developed and tested independently (`cd packages/engine && make test`)
 - Web dashboard iterates independently (`cd apps/web && pnpm dev`)
 - Shared examples and documentation live alongside both components
 
 **Trade-offs:**
+
 - Contributors need both Go 1.23+ and Node 20+ / pnpm 9+ installed (see [DEVELOPMENT.md](../DEVELOPMENT.md))
 - The monorepo root requires pnpm workspace awareness — raw `npm install` won't work
 - Go module path (`packages/engine/go.mod`) is nested, which can confuse Go tooling expecting repo-root modules
 
 **Related decisions:**
+
 - [ADR-002](./adr-002-pure-go-sqlite.md) — Pure Go SQLite enables the cross-compilation benefit
 - [ADR-006](./adr-006-mcp-integration-protocol.md) — MCP stdio transport is how the engine binary communicates with external tools

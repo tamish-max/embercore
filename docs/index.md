@@ -1,7 +1,7 @@
 ---
 title: Home
 nav_order: 0
-description: "Embercore — open-source AI marketing agent toolkit. Five agents. Human checkpoints. Nothing ships without your say."
+description: 'Embercore — open-source AI marketing agent toolkit. Five agents. Human checkpoints. Nothing ships without your say.'
 ---
 
 <p align="center">
@@ -20,13 +20,13 @@ An open-source MCP server that turns a one-page product brief into a complete ma
 
 ### ✨ Key Features
 
-| | Feature | Description |
-|---|---|---|
-| 📋 | **Plan-first** | Research → Brand → UX → GTM → Assemble |
-| 🛑 | **Human checkpoints** | Pipeline pauses between every stage for your approval |
-| 🔑 | **Bring Your Own Key** | Your Anthropic key stays in your environment |
-| 🔓 | **Open source (MIT)** | Read every prompt. Fork it. Run it forever |
-| 🏠 | **Local-first** | Runs in Claude Desktop, Cursor, Copilot CLI, Windsurf |
+|     | Feature                | Description                                           |
+| --- | ---------------------- | ----------------------------------------------------- |
+| 📋  | **Plan-first**         | Research → Brand → UX → GTM → Assemble                |
+| 🛑  | **Human checkpoints**  | Pipeline pauses between every stage for your approval |
+| 🔑  | **Bring Your Own Key** | Your Anthropic key stays in your environment          |
+| 🔓  | **Open source (MIT)**  | Read every prompt. Fork it. Run it forever            |
+| 🏠  | **Local-first**        | Runs in Claude Desktop, Cursor, Copilot CLI, Windsurf |
 
 ---
 
@@ -47,28 +47,28 @@ Open [localhost:3000](http://localhost:3000), paste your Anthropic key, drop in 
 
 ## 📚 Documentation
 
-| Guide | Description |
-|---|---|
-| [Quick Start](quickstart.md) | Installation and first run |
-| [Agents](agents.md) | The five Greek-god agents and what they do |
-| [Architecture](architecture.md) | System design and component overview |
-| [MCP Integration](mcp.md) | Using Embercore as an MCP server |
-| [Contributing](contributing.md) | How to contribute to the project |
-| [Development](DEVELOPMENT.md) | Development setup and workflow |
-| [Glossary](glossary.md) | Embercore-specific terminology |
-| [Architecture Decisions](decisions/) | ADRs documenting key design choices |
+| Guide                                | Description                                |
+| ------------------------------------ | ------------------------------------------ |
+| [Quick Start](quickstart.md)         | Installation and first run                 |
+| [Agents](agents.md)                  | The five Greek-god agents and what they do |
+| [Architecture](architecture.md)      | System design and component overview       |
+| [MCP Integration](mcp.md)            | Using Embercore as an MCP server           |
+| [Contributing](contributing.md)      | How to contribute to the project           |
+| [Development](DEVELOPMENT.md)        | Development setup and workflow             |
+| [Glossary](glossary.md)              | Embercore-specific terminology             |
+| [Architecture Decisions](decisions/) | ADRs documenting key design choices        |
 
 ---
 
 ## 🏛 The Agents
 
-| Agent | Domain | Output |
-|---|---|---|
-| 🦉 **Athena** | Research & Strategy | `01_research.md` |
-| 🎵 **Apollo** | Brand & Messaging | `02_brand_messaging.md` |
-| 🏠 **Hestia** | UX & Onboarding | `03_ux.md` |
-| ⚡ **Hermes** | Go-to-Market | `04_go_to_market.md` |
-| 🔨 **Hephaestus** | Final Assembly | `final_product_plan.md` |
+| Agent             | Domain              | Output                  |
+| ----------------- | ------------------- | ----------------------- |
+| 🦉 **Athena**     | Research & Strategy | `01_research.md`        |
+| 🎵 **Apollo**     | Brand & Messaging   | `02_brand_messaging.md` |
+| 🏠 **Hestia**     | UX & Onboarding     | `03_ux.md`              |
+| ⚡ **Hermes**     | Go-to-Market        | `04_go_to_market.md`    |
+| 🔨 **Hephaestus** | Final Assembly      | `final_product_plan.md` |
 
 ---
 

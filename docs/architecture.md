@@ -1,7 +1,7 @@
 ---
 title: Architecture
 nav_order: 3
-description: "System design, data flow, and component overview for Embercore."
+description: 'System design, data flow, and component overview for Embercore.'
 ---
 
 # Architecture Guide
@@ -95,6 +95,7 @@ prompts/   internal/store
 ```
 
 Key rules:
+
 - `internal/` packages are not importable from outside the engine module.
 - `plan/` contains shared types used by both Athena and Hermes.
 - Agents depend on `provider` and `store` but never on each other (except through Hestia).
@@ -144,9 +145,9 @@ Key rules:
 ### Plan YAML structure
 
 ```yaml
-name: "product-launch"
-version: "1"
-description: "Full product launch campaign"
+name: 'product-launch'
+version: '1'
+description: 'Full product launch campaign'
 agents_used:
   - Athena
   - Apollo
@@ -155,20 +156,20 @@ inputs:
   - name: product_brief
     type: string
     required: true
-    description: "Product description and goals"
+    description: 'Product description and goals'
 checkpoints:
   - id: research
     agent: Apollo
-    action: "Market research and competitor analysis"
+    action: 'Market research and competitor analysis'
     outputs: [research_report.md]
   - id: brand-copy
     agent: Apollo
-    action: "Generate brand messaging and positioning"
+    action: 'Generate brand messaging and positioning'
     depends_on: [research]
     outputs: [brand_guide.md]
   - id: email-campaign
     agent: Hephaestus
-    action: "Build HTML email sequence"
+    action: 'Build HTML email sequence'
     depends_on: [brand-copy]
     outputs: [emails.html]
 ```
@@ -199,55 +200,55 @@ Four core tables, managed by auto-running migrations:
 
 #### `plans`
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | `TEXT PRIMARY KEY` | UUID |
-| `name` | `TEXT` | Plan name |
-| `description` | `TEXT` | Optional description |
-| `source_brief` | `TEXT` | Original brief text |
-| `yaml_content` | `TEXT` | Full YAML plan definition |
-| `status` | `TEXT` | `"draft"`, `"active"`, `"completed"`, `"failed"` |
-| `created_at` | `DATETIME` | Creation timestamp |
-| `updated_at` | `DATETIME` | Last update timestamp |
+| Column         | Type               | Description                                      |
+| -------------- | ------------------ | ------------------------------------------------ |
+| `id`           | `TEXT PRIMARY KEY` | UUID                                             |
+| `name`         | `TEXT`             | Plan name                                        |
+| `description`  | `TEXT`             | Optional description                             |
+| `source_brief` | `TEXT`             | Original brief text                              |
+| `yaml_content` | `TEXT`             | Full YAML plan definition                        |
+| `status`       | `TEXT`             | `"draft"`, `"active"`, `"completed"`, `"failed"` |
+| `created_at`   | `DATETIME`         | Creation timestamp                               |
+| `updated_at`   | `DATETIME`         | Last update timestamp                            |
 
 #### `runs`
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | `TEXT PRIMARY KEY` | UUID |
-| `plan_id` | `TEXT` | FK to `plans.id` |
-| `status` | `TEXT` | `"running"`, `"paused"`, `"completed"`, `"failed"` |
-| `current_step` | `TEXT` | ID of the step currently executing |
-| `started_at` | `DATETIME` | When the run started |
-| `completed_at` | `DATETIME` | When the run finished |
-| `error` | `TEXT` | Error message if failed |
+| Column         | Type               | Description                                        |
+| -------------- | ------------------ | -------------------------------------------------- |
+| `id`           | `TEXT PRIMARY KEY` | UUID                                               |
+| `plan_id`      | `TEXT`             | FK to `plans.id`                                   |
+| `status`       | `TEXT`             | `"running"`, `"paused"`, `"completed"`, `"failed"` |
+| `current_step` | `TEXT`             | ID of the step currently executing                 |
+| `started_at`   | `DATETIME`         | When the run started                               |
+| `completed_at` | `DATETIME`         | When the run finished                              |
+| `error`        | `TEXT`             | Error message if failed                            |
 
 #### `checkpoints`
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | `TEXT PRIMARY KEY` | UUID |
-| `plan_id` | `TEXT` | FK to `plans.id` |
-| `step_id` | `TEXT` | Step ID from the plan |
-| `agent` | `TEXT` | Agent that executed this step |
-| `status` | `TEXT` | `"pending"`, `"completed"`, `"approved"` |
-| `input_data` | `TEXT` | Input passed to the step |
-| `output_data` | `TEXT` | Output produced by the step |
-| `approved_by` | `TEXT` | Who approved this checkpoint |
-| `approved_at` | `DATETIME` | When it was approved |
-| `created_at` | `DATETIME` | Creation timestamp |
+| Column        | Type               | Description                              |
+| ------------- | ------------------ | ---------------------------------------- |
+| `id`          | `TEXT PRIMARY KEY` | UUID                                     |
+| `plan_id`     | `TEXT`             | FK to `plans.id`                         |
+| `step_id`     | `TEXT`             | Step ID from the plan                    |
+| `agent`       | `TEXT`             | Agent that executed this step            |
+| `status`      | `TEXT`             | `"pending"`, `"completed"`, `"approved"` |
+| `input_data`  | `TEXT`             | Input passed to the step                 |
+| `output_data` | `TEXT`             | Output produced by the step              |
+| `approved_by` | `TEXT`             | Who approved this checkpoint             |
+| `approved_at` | `DATETIME`         | When it was approved                     |
+| `created_at`  | `DATETIME`         | Creation timestamp                       |
 
 #### `artifacts`
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | `TEXT PRIMARY KEY` | UUID |
-| `run_id` | `TEXT` | FK to `runs.id` |
-| `checkpoint_id` | `TEXT` | FK to `checkpoints.id` |
-| `type` | `TEXT` | Artifact type (e.g. `"email-html"`, `"blog-post"`) |
-| `name` | `TEXT` | Human-readable name |
-| `content` | `TEXT` | Full artifact content |
-| `created_at` | `DATETIME` | Creation timestamp |
+| Column          | Type               | Description                                        |
+| --------------- | ------------------ | -------------------------------------------------- |
+| `id`            | `TEXT PRIMARY KEY` | UUID                                               |
+| `run_id`        | `TEXT`             | FK to `runs.id`                                    |
+| `checkpoint_id` | `TEXT`             | FK to `checkpoints.id`                             |
+| `type`          | `TEXT`             | Artifact type (e.g. `"email-html"`, `"blog-post"`) |
+| `name`          | `TEXT`             | Human-readable name                                |
+| `content`       | `TEXT`             | Full artifact content                              |
+| `created_at`    | `DATETIME`         | Creation timestamp                                 |
 
 ### Models
 
@@ -301,10 +302,10 @@ type Provider interface {
 
 ### Supported providers
 
-| Provider | Env Vars | Default Model |
-|----------|----------|---------------|
-| **Anthropic** | `ANTHROPIC_API_KEY` | Claude Sonnet |
-| **OpenAI** | `OPENAI_API_KEY`, optional `OPENAI_BASE_URL` | GPT-4o |
+| Provider      | Env Vars                                     | Default Model |
+| ------------- | -------------------------------------------- | ------------- |
+| **Anthropic** | `ANTHROPIC_API_KEY`                          | Claude Sonnet |
+| **OpenAI**    | `OPENAI_API_KEY`, optional `OPENAI_BASE_URL` | GPT-4o        |
 
 The `OPENAI_BASE_URL` variable enables any OpenAI-compatible API (Ollama, Together, Groq, etc.).
 
@@ -347,16 +348,16 @@ type Response struct {
 
 Embercore's primary interface is the **Model Context Protocol** (MCP). The engine binary (`main.go`) registers 8 tools on an MCP server:
 
-| Tool | Description |
-|------|-------------|
-| `run_workflow` | Full multi-agent pipeline (PM → Research → Brand → UX → GTM → Assemble) |
-| `pm_plan` | PM Agent: reads product brief, writes focused brief for research |
-| `run_research` | Market research, ICP classification, competitor analysis |
-| `run_brand` | Positioning, brand voice, messaging pillars |
-| `run_ux` | Wireframe briefs, screen lists, user flows |
-| `run_gtm` | Social media + B2B outreach (runs in parallel) |
-| `request_approval` | Human-in-the-loop checkpoint gate |
-| `assemble_plan` | Assembles all stage outputs into `final_product_plan.md` |
+| Tool               | Description                                                             |
+| ------------------ | ----------------------------------------------------------------------- |
+| `run_workflow`     | Full multi-agent pipeline (PM → Research → Brand → UX → GTM → Assemble) |
+| `pm_plan`          | PM Agent: reads product brief, writes focused brief for research        |
+| `run_research`     | Market research, ICP classification, competitor analysis                |
+| `run_brand`        | Positioning, brand voice, messaging pillars                             |
+| `run_ux`           | Wireframe briefs, screen lists, user flows                              |
+| `run_gtm`          | Social media + B2B outreach (runs in parallel)                          |
+| `request_approval` | Human-in-the-loop checkpoint gate                                       |
+| `assemble_plan`    | Assembles all stage outputs into `final_product_plan.md`                |
 
 ### Transports
 
@@ -373,22 +374,22 @@ The Next.js dashboard (`apps/web/`) provides a visual interface for Embercore:
 
 ### Pages
 
-| Route | Purpose |
-|-------|---------|
-| `/` | Interactive pipeline runner — run stages, review checkpoints |
-| `/plans` | Browse all saved plans with status badges |
-| `/plans/[id]` | Plan detail with step graph, status, and checkpoint history |
-| `/agents` | Agent directory |
-| `/app/plan` | Alternative pipeline runner with stage-by-stage controls |
+| Route         | Purpose                                                      |
+| ------------- | ------------------------------------------------------------ |
+| `/`           | Interactive pipeline runner — run stages, review checkpoints |
+| `/plans`      | Browse all saved plans with status badges                    |
+| `/plans/[id]` | Plan detail with step graph, status, and checkpoint history  |
+| `/agents`     | Agent directory                                              |
+| `/app/plan`   | Alternative pipeline runner with stage-by-stage controls     |
 
 ### API Routes
 
-| Route | Method | Purpose |
-|-------|--------|---------|
-| `/api/run` | POST | SSE endpoint — streams pipeline execution events |
-| `/api/brief` | POST | Saves product brief to workspace |
-| `/api/checkpoint` | POST | Saves checkpoint artifacts |
-| `/api/artifact` | GET | Fetches artifact content |
+| Route             | Method | Purpose                                          |
+| ----------------- | ------ | ------------------------------------------------ |
+| `/api/run`        | POST   | SSE endpoint — streams pipeline execution events |
+| `/api/brief`      | POST   | Saves product brief to workspace                 |
+| `/api/checkpoint` | POST   | Saves checkpoint artifacts                       |
+| `/api/artifact`   | GET    | Fetches artifact content                         |
 
 ### Stack
 
