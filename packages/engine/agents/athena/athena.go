@@ -78,11 +78,8 @@ func (a *Athena) GeneratePlan(ctx context.Context, brief string, opts PlanOpts) 
 		plan.Name = opts.Name
 	}
 
-	// Persist if requested and Hestia is available.
-	shouldPersist := opts.Persist
-	if !shouldPersist && a.hestia != nil && opts.Persist {
-		shouldPersist = true
-	}
+	// Persist if Hestia is available and persistence was requested or defaulted.
+	shouldPersist := opts.Persist || a.hestia != nil
 
 	if shouldPersist && a.hestia != nil {
 		yamlOut, err := ToYAML(plan)

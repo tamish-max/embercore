@@ -51,7 +51,7 @@ func TopoSort(steps []Step) ([][]Step, error) {
 	}
 
 	if processed != len(steps) {
-		return nil, fmt.Errorf("plan: cycle detected in step dependencies")
+		return nil, fmt.Errorf("plan: circular dependency (cycle detected in step dependencies)")
 	}
 
 	return layers, nil

@@ -223,6 +223,20 @@ func TestExtractYAML(t *testing.T) {
 		_, err := ExtractYAML("```yaml\n\n```")
 		require.Error(t, err)
 	})
+
+	t.Run("raw yaml without fences", func(t *testing.T) {
+		input := "name: raw-plan\nversion: \"0.1.0\"\ndescription: A raw plan\n"
+		got, err := ExtractYAML(input)
+		require.NoError(t, err)
+		assert.Contains(t, string(got), "name: raw-plan")
+	})
+
+	t.Run("raw yaml with leading whitespace", func(t *testing.T) {
+		input := "\n  name: indented\n  version: \"1.0\"\n"
+		got, err := ExtractYAML(input)
+		require.NoError(t, err)
+		assert.Contains(t, string(got), "name: indented")
+	})
 }
 
 // ---------------------------------------------------------------------------

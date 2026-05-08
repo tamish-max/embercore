@@ -155,7 +155,16 @@ func assembleBlogPost(req BuildRequest) string {
 		b.WriteString(fmt.Sprintf("description: %q\n", desc))
 	}
 	if tags := req.Content["tags"]; tags != "" {
-		b.WriteString(fmt.Sprintf("tags: [%s]\n", tags))
+		// Quote each tag to prevent YAML injection.
+		rawTags := strings.Split(tags, ",")
+		var quotedTags []string
+		for _, t := range rawTags {
+			t = strings.TrimSpace(t)
+			if t != "" {
+				quotedTags = append(quotedTags, fmt.Sprintf("%q", t))
+			}
+		}
+		b.WriteString(fmt.Sprintf("tags: [%s]\n", strings.Join(quotedTags, ", ")))
 	}
 	b.WriteString("---\n\n")
 
@@ -250,7 +259,10 @@ func assembleSocialPack(req BuildRequest) string {
 		"posts": posts,
 	}
 
-	data, _ := json.MarshalIndent(result, "", "  ")
+	data, err := json.MarshalIndent(result, "", "  ")
+	if err != nil {
+		return fmt.Sprintf(`{"error": "marshal failed: %s"}`, err.Error())
+	}
 	return string(data)
 }
 

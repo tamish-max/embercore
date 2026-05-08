@@ -22,7 +22,7 @@ import (
 	"github.com/embercore-labs/embercore/packages/engine/internal/state"
 )
 
-func RunBrand(_ context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+func RunBrand(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	extraNotes := req.GetString("extra_notes", "")
 
 	if err := state.AcquireLock("02_brand_messaging.md"); err != nil {
@@ -75,7 +75,7 @@ Produce the full brand document now.`,
 	)
 
 	c := claude.New()
-	result, err := c.Call(context.Background(), system, user)
+	result, err := c.Call(ctx, system, user)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("LLM error: %v", err)), nil
 	}

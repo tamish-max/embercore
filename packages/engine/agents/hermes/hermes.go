@@ -9,6 +9,8 @@ import (
 	"log/slog"
 	"time"
 
+	"gopkg.in/yaml.v3"
+
 	"github.com/embercore-labs/embercore/packages/engine/agents/hestia"
 	"github.com/embercore-labs/embercore/packages/engine/internal/provider"
 	"github.com/embercore-labs/embercore/packages/engine/plan"
@@ -75,7 +77,11 @@ func (h *Hermes) ExecutePlan(ctx context.Context, spec *plan.Spec, opts ExecOpts
 	// Persist or reuse plan.
 	planID := opts.PlanID
 	if planID == "" {
-		yamlContent := spec.Name // lightweight placeholder
+		yamlBytes, yErr := yaml.Marshal(spec)
+		yamlContent := spec.Name
+		if yErr == nil {
+			yamlContent = string(yamlBytes)
+		}
 		id, err := h.hestia.SavePlan(ctx, spec.Name, yamlContent, spec.Description)
 		if err != nil {
 			return nil, fmt.Errorf("hermes: %w", err)
@@ -97,7 +103,7 @@ func (h *Hermes) ExecutePlan(ctx context.Context, spec *plan.Spec, opts ExecOpts
 		}
 	}
 
-	result := h.executeLayers(ctx, runID, spec, handler, nil)
+	result := h.executeLayers(ctx, runID, spec, handler, nil, nil)
 	result.RunID = runID
 
 	// Persist final status.
@@ -107,11 +113,17 @@ func (h *Hermes) ExecutePlan(ctx context.Context, spec *plan.Spec, opts ExecOpts
 		if result.Error != nil {
 			errMsg = result.Error.Error()
 		}
-		_ = h.hestia.UpdateRunStatus(ctx, runID, "failed", errMsg)
+		if err := h.hestia.UpdateRunStatus(ctx, runID, "failed", errMsg); err != nil {
+			h.logger.Warn("failed to update run status", "status", "failed", "error", err)
+		}
 	} else if finalStatus == "completed" {
-		_ = h.hestia.UpdateRunStatus(ctx, runID, "completed", "")
+		if err := h.hestia.UpdateRunStatus(ctx, runID, "completed", ""); err != nil {
+			h.logger.Warn("failed to update run status", "status", "completed", "error", err)
+		}
 	} else {
-		_ = h.hestia.UpdateRunStatus(ctx, runID, "paused", "")
+		if err := h.hestia.UpdateRunStatus(ctx, runID, "paused", ""); err != nil {
+			h.logger.Warn("failed to update run status", "status", "paused", "error", err)
+		}
 	}
 
 	return result, nil
@@ -147,32 +159,39 @@ func (h *Hermes) ResumePlan(ctx context.Context, runID string) (*ExecResult, err
 
 	handler := h.checkpointHandler
 
-	result := h.executeLayers(ctx, runID, spec, handler, completedSteps)
+	result := h.executeLayers(ctx, runID, spec, handler, completedSteps, priorOutputs)
 	result.RunID = runID
 
 	if result.Status == "completed" {
-		_ = h.hestia.UpdateRunStatus(ctx, runID, "completed", "")
+		if err := h.hestia.UpdateRunStatus(ctx, runID, "completed", ""); err != nil {
+			h.logger.Warn("failed to update run status", "status", "completed", "error", err)
+		}
 	} else if result.Status == "failed" {
 		errMsg := ""
 		if result.Error != nil {
 			errMsg = result.Error.Error()
 		}
-		_ = h.hestia.UpdateRunStatus(ctx, runID, "failed", errMsg)
+		if err := h.hestia.UpdateRunStatus(ctx, runID, "failed", errMsg); err != nil {
+			h.logger.Warn("failed to update run status", "status", "failed", "error", err)
+		}
 	}
 
 	return result, nil
 }
 
 // executeLayers walks topo-sorted layers and executes steps, skipping those
-// already completed.
-func (h *Hermes) executeLayers(ctx context.Context, runID string, spec *plan.Spec, handler CheckpointHandler, completedSteps map[string]bool) *ExecResult {
+// already completed. seedOutputs provides prior step outputs for resumed runs.
+func (h *Hermes) executeLayers(ctx context.Context, runID string, spec *plan.Spec, handler CheckpointHandler, completedSteps map[string]bool, seedOutputs map[string]string) *ExecResult {
 	layers, err := plan.TopoSort(spec.Checkpoints)
 	if err != nil {
 		return &ExecResult{Status: "failed", Error: fmt.Errorf("hermes: %w", err)}
 	}
 
 	priorOutputs := make(map[string]string)
-	// Seed priorOutputs from completedSteps if resuming.
+	// Seed priorOutputs from completed checkpoints if resuming.
+	for k, v := range seedOutputs {
+		priorOutputs[k] = v
+	}
 	if completedSteps == nil {
 		completedSteps = make(map[string]bool)
 	}

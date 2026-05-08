@@ -9,6 +9,48 @@ import (
 	"github.com/google/uuid"
 )
 
+// StartRunAtomic sets the plan to active and creates a run in "running" status,
+// all within a single transaction.
+func (s *Store) StartRunAtomic(ctx context.Context, planID string) (string, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return "", fmt.Errorf("store: begin start-run tx: %w", err)
+	}
+	defer tx.Rollback() //nolint:errcheck // committed below on success
+
+	now := time.Now().UTC()
+
+	res, err := tx.ExecContext(ctx,
+		"UPDATE plans SET status = ?, updated_at = ? WHERE id = ?",
+		"active", now, planID,
+	)
+	if err != nil {
+		return "", fmt.Errorf("store: update plan status: %w", err)
+	}
+	n, _ := res.RowsAffected()
+	if n == 0 {
+		return "", fmt.Errorf("store: plan %q not found", planID)
+	}
+
+	runID := uuid.New().String()
+	_, err = tx.ExecContext(ctx,
+		`INSERT INTO runs (id, plan_id, status, current_step, started_at)
+		 VALUES (?, ?, ?, ?, ?)`,
+		runID, planID, "running", "", now,
+	)
+	if err != nil {
+		return "", fmt.Errorf("store: create run: %w", err)
+	}
+
+	if err := tx.Commit(); err != nil {
+		return "", fmt.Errorf("store: commit start-run tx: %w", err)
+	}
+	return runID, nil
+}
+
 // CreateRun inserts a new run and returns its generated ID.
 func (s *Store) CreateRun(ctx context.Context, r Run) (string, error) {
 	s.mu.Lock()

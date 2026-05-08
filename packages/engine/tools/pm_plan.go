@@ -14,7 +14,7 @@ import (
 	"github.com/embercore-labs/embercore/packages/engine/internal/state"
 )
 
-func PMPlan(_ context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+func PMPlan(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	briefPath := req.GetString("brief_path", "")
 
 	brief, err := state.ReadBrief(briefPath)
@@ -43,9 +43,7 @@ No padding. Every sentence must inform Agent 1.
 Write the Agent 1 brief now, titled "Brief for Agent 1 — Research".`, brief)
 
 	c := claude.New()
-	// Use a fresh background context so the LLM call isn't cancelled if the
-	// MCP client disconnects mid-stream — matches spec.
-	result, err := c.Call(context.Background(), system, user)
+	result, err := c.Call(ctx, system, user)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("LLM error: %v", err)), nil
 	}

@@ -23,7 +23,7 @@ import (
 	"github.com/embercore-labs/embercore/packages/engine/internal/state"
 )
 
-func RunGTM(_ context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+func RunGTM(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	extraNotes := req.GetString("extra_notes", "")
 
 	if err := state.AcquireLock("04_go_to_market.md"); err != nil {
@@ -67,18 +67,17 @@ func RunGTM(_ context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, er
 	socialCh := make(chan agentResult, 1)
 	b2bCh := make(chan agentResult, 1)
 
-	c := claude.New()
-	ctx := context.Background()
-
 	// callAgent invokes one sub-agent and recovers from panics so a bug in
 	// either branch can never crash the whole MCP server (Edge Case Matrix
 	// row "Goroutine panic in GTM").
+	// Each goroutine creates its own claude client to avoid data races.
 	callAgent := func(label, intro string, ch chan<- agentResult) {
 		defer func() {
 			if r := recover(); r != nil {
 				ch <- agentResult{err: fmt.Errorf("%s panic: %v", label, r)}
 			}
 		}()
+		c := claude.New()
 		out, err := c.Call(ctx, system,
 			intro+"\n\n"+contextBlock+
 				"\n\nWrite the "+label+" plan with channels, sequences, and concrete copy. "+

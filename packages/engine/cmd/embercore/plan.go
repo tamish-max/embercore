@@ -30,10 +30,14 @@ func newPlanCmd() *cobra.Command {
 
 			// Override provider env if flag set
 			if flagProvider != "" {
-				os.Setenv("EMBERCORE_PROVIDER", flagProvider)
+				if err := os.Setenv("EMBERCORE_PROVIDER", flagProvider); err != nil {
+					return fmt.Errorf("setting EMBERCORE_PROVIDER: %w", err)
+				}
 			}
 			if flagModel != "" {
-				os.Setenv("EMBERCORE_MODEL", flagModel)
+				if err := os.Setenv("EMBERCORE_MODEL", flagModel); err != nil {
+					return fmt.Errorf("setting EMBERCORE_MODEL: %w", err)
+				}
 			}
 
 			p, err := provider.NewFromEnv()

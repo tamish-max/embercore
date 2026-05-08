@@ -68,7 +68,7 @@ func Validate(spec *Spec) error {
 	for _, s := range spec.Checkpoints {
 		for _, dep := range s.DependsOn {
 			if !ids[dep] {
-				return fmt.Errorf("plan: validate: step %q depends on unknown step %q", s.ID, dep)
+				return fmt.Errorf("plan: validate: step %q depends on unknown id %q", s.ID, dep)
 			}
 		}
 	}

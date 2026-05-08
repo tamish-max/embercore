@@ -21,7 +21,7 @@ import (
 	"github.com/embercore-labs/embercore/packages/engine/internal/state"
 )
 
-func RunResearch(_ context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+func RunResearch(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	extraNotes := req.GetString("extra_notes", "")
 
 	if err := state.AcquireLock("01_research.md"); err != nil {
@@ -57,7 +57,7 @@ Produce the full research document now.`,
 	)
 
 	c := claude.New()
-	result, err := c.CallWithSearch(context.Background(), system, user)
+	result, err := c.CallWithSearch(ctx, system, user)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("LLM error: %v", err)), nil
 	}

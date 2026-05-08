@@ -63,3 +63,36 @@ func TestResumeRun(t *testing.T) {
 	assert.Equal(t, "step-2", state.Run.CurrentStep)
 	assert.Len(t, state.Checkpoints, 2)
 }
+
+func TestStartRunAtomic(t *testing.T) {
+	h := newTestHestia(t)
+	ctx := context.Background()
+
+	planID, err := h.SavePlan(ctx, "Atomic Test", "yaml", "brief")
+	require.NoError(t, err)
+
+	// StartRun should atomically set plan to "active" and create a "running" run.
+	runID, err := h.StartRun(ctx, planID)
+	require.NoError(t, err)
+	assert.NotEmpty(t, runID)
+
+	// Check plan is active.
+	plan, err := h.GetPlan(ctx, planID)
+	require.NoError(t, err)
+	assert.Equal(t, "active", plan.Status)
+
+	// Check run is running.
+	run, err := h.GetRun(ctx, runID)
+	require.NoError(t, err)
+	assert.Equal(t, "running", run.Status)
+	assert.Equal(t, planID, run.PlanID)
+}
+
+func TestStartRunAtomicBadPlan(t *testing.T) {
+	h := newTestHestia(t)
+	ctx := context.Background()
+
+	_, err := h.StartRun(ctx, "nonexistent-plan-id")
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "not found")
+}

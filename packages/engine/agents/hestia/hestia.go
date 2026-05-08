@@ -38,21 +38,13 @@ func (h *Hestia) SavePlan(ctx context.Context, name, yamlContent, brief string) 
 	return id, nil
 }
 
-// StartRun creates a new run for the given plan and sets the plan to active.
+// StartRun creates a new run for the given plan and sets the plan to active,
+// all within a single transaction for atomicity.
 func (h *Hestia) StartRun(ctx context.Context, planID string) (string, error) {
-	if err := h.UpdatePlanStatus(ctx, planID, "active"); err != nil {
-		return "", fmt.Errorf("hestia: start run: %w", err)
-	}
-
-	runID, err := h.CreateRun(ctx, store.Run{PlanID: planID})
+	runID, err := h.StartRunAtomic(ctx, planID)
 	if err != nil {
 		return "", fmt.Errorf("hestia: start run: %w", err)
 	}
-
-	if err := h.UpdateRunStatus(ctx, runID, "running", ""); err != nil {
-		return "", fmt.Errorf("hestia: start run: %w", err)
-	}
-
 	return runID, nil
 }
 

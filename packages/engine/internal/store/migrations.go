@@ -3,6 +3,7 @@ package store
 import (
 	"database/sql"
 	"fmt"
+	"log"
 )
 
 // migration holds a versioned DDL script.
@@ -99,9 +100,13 @@ func runMigrations(db *sql.DB) error {
 		if err != nil {
 			return fmt.Errorf("store: begin migration %d: %w", m.Version, err)
 		}
+		defer func() {
+			if rbErr := tx.Rollback(); rbErr != nil && rbErr != sql.ErrTxDone {
+				log.Printf("store: rollback migration %d: %v", m.Version, rbErr)
+			}
+		}()
 
 		if _, err := tx.Exec(m.SQL); err != nil {
-			tx.Rollback()
 			return fmt.Errorf("store: apply migration %d (%s): %w", m.Version, m.Description, err)
 		}
 
@@ -109,7 +114,6 @@ func runMigrations(db *sql.DB) error {
 			"INSERT INTO migrations (version, description, applied_at) VALUES (?, ?, datetime('now'))",
 			m.Version, m.Description,
 		); err != nil {
-			tx.Rollback()
 			return fmt.Errorf("store: record migration %d: %w", m.Version, err)
 		}
 

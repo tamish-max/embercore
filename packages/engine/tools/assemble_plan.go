@@ -19,13 +19,11 @@ import (
 	"github.com/embercore-labs/embercore/packages/engine/internal/state"
 )
 
-func AssemblePlan(_ context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+func AssemblePlan(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	productName := strings.TrimSpace(req.GetString("product_name", ""))
 	if productName == "" {
 		productName = "Product"
 	}
-
-	ctx := context.Background()
 
 	// Read every stage output. Errors are deliberately swallowed: assembly
 	// runs even with missing pieces (the LLM is told to mark gaps explicitly).

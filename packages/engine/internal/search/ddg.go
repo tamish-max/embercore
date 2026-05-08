@@ -49,6 +49,11 @@ func DDG(ctx context.Context, query string, limit int) ([]Result, error) {
 		return nil, fmt.Errorf("ddg request: %w", err)
 	}
 	defer resp.Body.Close()
+
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return nil, fmt.Errorf("ddg: unexpected status %d", resp.StatusCode)
+	}
+
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("ddg read: %w", err)

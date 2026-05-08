@@ -41,7 +41,7 @@ type CheckpointResult struct {
 	Notes    string `json:"notes"`
 }
 
-func RequestApproval(_ context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+func RequestApproval(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	checkpoint := strings.TrimSpace(req.GetString("checkpoint", ""))
 	if checkpoint == "" {
 		return mcp.NewToolResultError("checkpoint is required (H1, H2, H3, or H4)"), nil
@@ -105,7 +105,10 @@ func RequestApproval(_ context.Context, req mcp.CallToolRequest) (*mcp.CallToolR
 
 	state.SaveHumanNote(checkpoint, result.Notes)
 
-	b, _ := json.Marshal(result)
+	b, err := json.Marshal(result)
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("marshal result: %v", err)), nil
+	}
 	return mcp.NewToolResultText(string(b)), nil
 }
 

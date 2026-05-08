@@ -6,7 +6,8 @@ import (
 )
 
 // ExtractYAML finds the first ```yaml ... ``` fenced block in text and returns
-// its content. Returns an error if no YAML block is found.
+// its content. If no fenced block is found, it falls back to parsing the entire
+// text as raw YAML.
 func ExtractYAML(text string) ([]byte, error) {
 	// Try ```yaml first, then bare ```
 	markers := []string{"```yaml", "```yml"}
@@ -30,5 +31,27 @@ func ExtractYAML(text string) ([]byte, error) {
 		}
 		return []byte(content), nil
 	}
-	return nil, fmt.Errorf("athena: no ```yaml fenced block found in response")
+
+	// Fallback: try parsing the raw text as YAML.
+	trimmed := strings.TrimSpace(text)
+	if trimmed != "" && looksLikeYAML(trimmed) {
+		return []byte(trimmed), nil
+	}
+
+	return nil, fmt.Errorf("athena: no YAML content found in response (no fenced block and raw parse failed)")
+}
+
+// looksLikeYAML performs a basic check: the text must contain at least one
+// "key: value" line to be treated as raw YAML.
+func looksLikeYAML(text string) bool {
+	for _, line := range strings.Split(text, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		if strings.Contains(line, ": ") || strings.HasSuffix(line, ":") {
+			return true
+		}
+	}
+	return false
 }

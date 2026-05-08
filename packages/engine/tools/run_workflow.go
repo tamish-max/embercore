@@ -22,11 +22,8 @@ import (
 	"github.com/embercore-labs/embercore/packages/engine/internal/state"
 )
 
-func RunWorkflow(_ context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+func RunWorkflow(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	briefPath := req.GetString("brief_path", "")
-	// Use a fresh background context so the pipeline isn't cancelled if the
-	// MCP client disconnects mid-stage.
-	ctx := context.Background()
 
 	// Init or resume session.
 	if !state.OutputExists(".session.meta.json") {
@@ -169,7 +166,14 @@ func runStage(ctx context.Context, cfg stageConfig) error {
 			return nil
 		}
 
+		// Validate iterate decision has actionable notes.
 		notes = result.Notes
+		if notes == "" {
+			logger.Warn("iterate decision with empty notes — treating as approve",
+				"stage", cfg.key, "checkpoint", cfg.checkpoint)
+			state.MarkStageComplete(cfg.key)
+			return nil
+		}
 		n := state.IncrementIteration(cfg.key)
 		logger.Info("iterating", "stage", cfg.key, "iteration", n, "max", maxIter)
 

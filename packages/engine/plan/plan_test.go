@@ -116,7 +116,7 @@ func TestValidateMissingDep(t *testing.T) {
 	}
 	err := Validate(spec)
 	require.Error(t, err)
-	assert.Contains(t, err.Error(), "unknown step")
+	assert.Contains(t, err.Error(), "unknown id")
 }
 
 func TestValidateCycle(t *testing.T) {

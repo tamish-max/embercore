@@ -570,6 +570,30 @@ func TestDefaultFormat(t *testing.T) {
 }
 
 // ---------------------------------------------------------------------------
+// TestBlogFrontmatter_TagsQuoted
+// ---------------------------------------------------------------------------
+
+func TestBlogFrontmatter_TagsQuoted(t *testing.T) {
+	h := New()
+
+	result, err := h.Build(context.Background(), BuildRequest{
+		Type: TypeBlogPost,
+		Content: map[string]string{
+			"title": "Test Post",
+			"body":  "Content here",
+			"tags":  `startup, "injected: yaml", normal`,
+		},
+	})
+
+	require.NoError(t, err)
+	// Tags must be quoted in the frontmatter to prevent injection.
+	assert.Contains(t, result.Output, `"startup"`)
+	assert.Contains(t, result.Output, `"normal"`)
+	// The injected YAML should be safely quoted.
+	assert.NotContains(t, result.Output, "injected: yaml\n")
+}
+
+// ---------------------------------------------------------------------------
 // TestBuildFromTemplate_BlogStandard
 // ---------------------------------------------------------------------------
 
