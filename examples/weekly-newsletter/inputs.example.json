@@ -1,0 +1,10 @@
+{
+  "week_of": "2025-03-10",
+  "highlights": [
+    "Shipped firmware v0.4 with the new safety-lock state machine",
+    "Cut cartridge swap time from 12s to 4s in the field test",
+    "Opened the controller schematic repo to public read access",
+    "Hired a second hardware engineer (welcome, R.)"
+  ],
+  "cta": "Reserve a pair in batch one — 500 units, opens April 1."
+}

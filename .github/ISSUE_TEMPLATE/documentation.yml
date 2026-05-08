@@ -1,0 +1,27 @@
+name: Documentation
+description: Report missing, unclear, or incorrect documentation.
+title: "[Docs] "
+labels:
+  - documentation
+  - good first issue
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Doc page
+      description: URL or repository path of the affected documentation.
+      placeholder: https://github.com/embercore-labs/embercore/blob/main/README.md or docs/agents.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Describe the issue with the documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix
+      description: If you have a proposed wording or outline, share it here.

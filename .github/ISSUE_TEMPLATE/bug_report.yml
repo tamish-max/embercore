@@ -1,0 +1,117 @@
+name: Bug Report
+description: Report a reproducible bug in embercore (engine, agents, web app, or docs).
+title: "[Bug] "
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report! Please fill out the sections below.
+        Before submitting, please search [existing issues](https://github.com/embercore-labs/embercore/issues) to avoid duplicates.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A clear and concise description of the bug.
+      placeholder: When I run `herald ...`, it crashes with ...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Minimal, exact steps to reproduce the behavior.
+      placeholder: |
+        1. Clone the repo at commit `abc1234`
+        2. Run `pnpm install`
+        3. Run `pnpm dev`
+        4. Navigate to ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened?
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS
+        - Linux
+        - Windows
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      description: Output of `node --version` (must be >= 20).
+      placeholder: v20.18.0
+    validations:
+      required: true
+  - type: input
+    id: pnpm-version
+    attributes:
+      label: pnpm version
+      description: Output of `pnpm --version` (must be >= 9).
+      placeholder: 9.12.3
+    validations:
+      required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: Go version
+      description: Output of `go version`.
+      placeholder: go1.25.5
+    validations:
+      required: true
+  - type: input
+    id: embercore-version
+    attributes:
+      label: embercore version or commit SHA
+      placeholder: v0.1.0 or abc1234
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent or surface involved
+      options:
+        - Athena
+        - Apollo
+        - Hestia
+        - Hermes (herald engine)
+        - Hephaestus
+        - Web app
+        - Other
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or output
+      description: Paste any relevant log output. This will be rendered as a shell block.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I have searched existing issues and discussions for duplicates.
+          required: true
+        - label: I have redacted any secrets, API keys, or personal data from logs and reproduction steps.
+          required: true

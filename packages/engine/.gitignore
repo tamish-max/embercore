@@ -1,0 +1,19 @@
+output/
+.env
+dist/
+*.tmp
+*.lock
+embercore-engine
+embercore-engine.exe
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Never commit private keys (defensive — repo no longer uses them)
+*.private
+*.private.pem
+keys/

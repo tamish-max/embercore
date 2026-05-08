@@ -1,0 +1,12 @@
+{
+  "product_name": "acme-rocket-boots",
+  "audience": "Indie hardware tinkerers who wish their commute had more thrust.",
+  "tone": "confident, slightly dry",
+  "launch_date": "2025-04-01",
+  "key_features": [
+    "Sub-second ignition with a mechanical safety lock",
+    "Open-source firmware you can flash from a laptop",
+    "Replaceable thrust cartridges, no proprietary fuel",
+    "Bluetooth telemetry to a local-only companion app"
+  ]
+}

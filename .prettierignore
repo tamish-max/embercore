@@ -1,0 +1,36 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+dist
+build
+out
+.next
+.turbo
+coverage
+
+# Go artifacts
+packages/engine/bin
+packages/engine/vendor
+*.exe
+
+# Lockfiles (managed by their tools)
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+go.sum
+
+# Generated
+*.min.js
+*.min.css
+**/migrations/*.sql
+
+# Env / secrets
+.env*
+!.env.example
+
+# OS / IDE
+.DS_Store
+.vscode
+.idea

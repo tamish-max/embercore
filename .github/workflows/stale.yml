@@ -1,0 +1,43 @@
+name: Stale
+
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    name: Mark and close stale issues and PRs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run stale bot
+        uses: actions/stale@v9
+        with:
+          days-before-stale: 60
+          days-before-close: 14
+          stale-issue-label: stale
+          stale-pr-label: stale
+          exempt-issue-labels: "pinned,security,roadmap,good first issue,agent-proposal"
+          exempt-pr-labels: "pinned,security,roadmap,good first issue,agent-proposal"
+          stale-issue-message: >
+            This issue has been automatically marked as stale because it has not had
+            recent activity. It will be closed in 14 days if no further activity occurs.
+            If this is still relevant, please leave a comment or add more context.
+          stale-pr-message: >
+            This pull request has been automatically marked as stale because it has not
+            had recent activity. It will be closed in 14 days if no further activity
+            occurs. Please rebase, address review feedback, or comment to keep it open.
+          close-issue-message: >
+            Closing this issue due to inactivity. If you would like to continue the
+            conversation, please open a thread on
+            [GitHub Discussions](https://github.com/embercore-labs/embercore/discussions)
+            or reopen with new information. Thanks for contributing to embercore!
+          close-pr-message: >
+            Closing this pull request due to inactivity. Feel free to reopen when you
+            are ready to continue. Thanks for your contribution!
+          ascending: true

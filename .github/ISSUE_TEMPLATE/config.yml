@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Discussions
+    url: https://github.com/embercore-labs/embercore/discussions
+    about: Ask questions, share ideas, and chat with the community on GitHub Discussions.
+  - name: Report a Security Vulnerability
+    url: https://github.com/embercore-labs/embercore/security/advisories/new
+    about: Please do NOT file public issues for security problems. Use a private GitHub Security Advisory or email security@embercore.dev.

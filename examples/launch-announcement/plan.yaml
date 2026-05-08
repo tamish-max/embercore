@@ -1,0 +1,82 @@
+name: "launch-announcement"
+version: "0.1.0"
+description: "Plan, draft, and assemble a full product launch announcement bundle."
+agents_used:
+  - "Athena"
+  - "Apollo"
+  - "Hephaestus"
+  - "Hestia"
+
+inputs:
+  - name: "product_name"
+    type: "string"
+    required: true
+    description: "Name of the product being launched."
+  - name: "audience"
+    type: "string"
+    required: true
+    description: "One-sentence description of the target audience."
+  - name: "tone"
+    type: "string"
+    required: true
+    description: "Voice cue, e.g. confident, playful, dry."
+  - name: "launch_date"
+    type: "string"
+    required: true
+    description: "ISO 8601 date the launch goes live."
+  - name: "key_features"
+    type: "array<string>"
+    required: true
+    description: "3 to 5 short bullets describing the product."
+
+checkpoints:
+  - id: "research-positioning"
+    agent: "Athena"
+    action: "draft_positioning"
+    depends_on: []
+    outputs:
+      - "artifacts/positioning.md"
+
+  - id: "draft-landing-hero"
+    agent: "Apollo"
+    action: "write_landing_hero"
+    depends_on:
+      - "research-positioning"
+    outputs:
+      - "artifacts/landing-hero.md"
+
+  - id: "draft-email"
+    agent: "Apollo"
+    action: "write_launch_email"
+    depends_on:
+      - "research-positioning"
+    outputs:
+      - "artifacts/launch-email.md"
+
+  - id: "draft-social"
+    agent: "Apollo"
+    action: "write_social_posts"
+    depends_on:
+      - "research-positioning"
+    outputs:
+      - "artifacts/social-posts.json"
+
+  - id: "assemble-bundle"
+    agent: "Hephaestus"
+    action: "assemble_launch_bundle"
+    depends_on:
+      - "draft-landing-hero"
+      - "draft-email"
+      - "draft-social"
+    outputs:
+      - "expected/landing-hero.md"
+      - "expected/launch-email.md"
+      - "expected/social-posts.json"
+
+  - id: "persist"
+    agent: "Hestia"
+    action: "store_run"
+    depends_on:
+      - "assemble-bundle"
+    outputs:
+      - ".embercore/runs/{run_id}.json"

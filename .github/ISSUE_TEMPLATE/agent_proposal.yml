@@ -1,0 +1,60 @@
+name: Agent Proposal
+description: Propose a new agent for the embercore Greek pantheon.
+title: "[Agent] "
+labels:
+  - agent-proposal
+  - discussion
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Proposing a new agent
+
+        embercore agents follow a Greek pantheon naming scheme. Each agent has a clear, distinct domain.
+
+        **Existing agents:**
+        - **Athena** — strategy and planning
+        - **Apollo** — creative and content generation
+        - **Hestia** — brand voice and consistency
+        - **Hermes** — the `herald` engine (orchestration and messaging)
+        - **Hephaestus** — tooling, builds, and integrations
+
+        Please make sure your proposal does not overlap with an existing agent's domain.
+  - type: input
+    id: name
+    attributes:
+      label: Proposed agent name
+      description: Must be a Greek god, goddess, or mythological figure.
+      placeholder: e.g., Demeter, Artemis, Iris
+    validations:
+      required: true
+  - type: textarea
+    id: domain
+    attributes:
+      label: Domain and responsibility
+      description: What does this agent do? What is its single, well-scoped responsibility?
+    validations:
+      required: true
+  - type: textarea
+    id: distinct
+    attributes:
+      label: How is this distinct from existing agents?
+      description: Explain why Athena, Apollo, Hestia, Hermes, or Hephaestus cannot or should not absorb this responsibility.
+    validations:
+      required: true
+  - type: textarea
+    id: workflows
+    attributes:
+      label: Example workflows
+      description: Concrete user stories or workflows this agent would enable.
+      placeholder: |
+        - As a user, I can ask <Agent> to ...
+        - <Agent> would coordinate with Apollo when ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: implement
+    attributes:
+      label: Implementation
+      options:
+        - label: I am willing to help implement this agent (design, code, or review).

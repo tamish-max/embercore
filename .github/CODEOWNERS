@@ -1,0 +1,8 @@
+# embercore CODEOWNERS
+#
+# These owners will be the default reviewers for every pull request.
+# This list can (and should) be expanded once additional maintainers join the project.
+# See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-security/customizing-your-repository/about-code-owners
+# for syntax and precedence rules.
+
+* @tamish-max

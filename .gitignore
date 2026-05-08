@@ -1,0 +1,92 @@
+# ───────────────────────────────────────────────────────────────────
+# embercore monorepo — root .gitignore
+# Per-package ignores live alongside their packages (e.g. apps/web/.gitignore,
+# packages/engine/.gitignore). This file covers everything else.
+# ───────────────────────────────────────────────────────────────────
+
+# ── Node / pnpm ──
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+.pnpm-store/
+.pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Next.js / build outputs ──
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# ── Go (engine) ──
+embercore-engine
+embercore-engine.exe
+*.test
+*.out
+coverage.txt
+coverage.html
+
+# ── Test / coverage ──
+coverage/
+.nyc_output/
+
+# ── Environment & secrets (NEVER commit real ones) ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.private
+keys/
+
+# ── Runtime / state / output (per-user, not source) ──
+output/
+.embercore-state/
+.herald-state/
+apps-web-workspace/
+
+# ── Logs ──
+*.log
+dev.log
+logs/
+
+# ── User-supplied artifacts you might drop into the working dir ──
+shot-*.png
+shot-*.jpg
+sketch.*
+user-feedback.*
+*.gif
+!docs/**/*.gif
+!assets/**/*.gif
+!apps/web/public/**/*.gif
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ── IDE / editor ──
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.example.json
+.idea/
+*.swp
+*.swo
+*~
+.history/
+
+# ── Vercel / hosting platforms ──
+.vercel
+.netlify

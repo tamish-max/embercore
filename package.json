@@ -1,0 +1,46 @@
+{
+  "name": "embercore",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first, BYOK marketing agents. Plan-first, checkpointed, MIT-licensed.",
+  "license": "MIT",
+  "homepage": "https://github.com/embercore-labs/embercore#readme",
+  "bugs": {
+    "url": "https://github.com/embercore-labs/embercore/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/embercore-labs/embercore.git"
+  },
+  "author": "Tamish Mhatre <hello@embercore.dev>",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.12.3",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r run build",
+    "dev": "pnpm -r --parallel run dev",
+    "lint": "pnpm -r run lint && pnpm run format:check",
+    "lint:fix": "pnpm -r run lint --fix && pnpm run format",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,mdx,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,mdx,yml,yaml}\"",
+    "engine:build": "cd packages/engine && go build ./...",
+    "engine:test": "cd packages/engine && go test ./...",
+    "engine:lint": "cd packages/engine && go vet ./...",
+    "clean": "pnpm -r exec rimraf dist build .next .turbo coverage"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "rimraf": "^6.0.1"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.1"
+  }
+}

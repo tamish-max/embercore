@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+:root {
+  /* base palette */
+  --bg: #F6F4EF;
+  --surface: #EEECE7;
+  --surface-2: #E8E5DF;
+  --surface-3: #E2DFD8;
+
+  /* ink */
+  --ink: #111111;
+  --ink-soft: #4B4945;
+  --muted: #6B6560;
+  --tertiary: #B0A99F;
+
+  /* borders — strong enough to actually see */
+  --line: #D4D0C8;
+  --line-strong: #B8B2A8;
+
+  /* accent */
+  --accent: #B8A87B;
+  --accent-ink: #6B5E3E;
+  --accent-tint: rgba(184,168,123,0.10);
+
+  /* status — warm-shifted from Primer/GitHub semantics */
+  --st-pending:    #B0A99F;
+  --st-running:    #B8A87B;
+  --st-checkpoint: #9A6700;
+  --st-done:       #4A7C59;
+  --st-error:      #C0392B;
+
+  --st-running-tint:    rgba(184,168,123,0.08);
+  --st-checkpoint-tint: rgba(154,103,0,0.06);
+  --st-done-tint:       rgba(74,124,89,0.04);
+  --st-error-tint:      rgba(192,57,43,0.06);
+
+  /* log viewer */
+  --log-bg:    #1C1A17;
+  --log-text:  #D4CFC6;
+  --log-muted: rgba(212,207,198,0.40);
+
+  /* shadows */
+  --shadow-card: 0 1px 2px rgba(17,17,17,0.06);
+  --shadow-card-hover: 0 2px 6px rgba(17,17,17,0.08);
+  --shadow-inset: inset 0 1px 0 rgba(17,17,17,0.04);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-tertiary: var(--tertiary);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-st-pending: var(--st-pending);
+  --color-st-running: var(--st-running);
+  --color-st-checkpoint: var(--st-checkpoint);
+  --color-st-done: var(--st-done);
+  --color-st-error: var(--st-error);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent); color: var(--ink); }
+
+/* universal focus ring — accessibility */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+button:focus-visible, a:focus-visible, .btn-dotted:focus-visible, .btn-solid:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── typography helpers ── */
+.meta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.meta-accent { color: var(--accent-ink); }
+.meta-strong { color: var(--ink); }
+
+/* ── buttons ── */
+.btn-dotted {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 12.5px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-style 120ms ease;
+}
+.btn-dotted:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-style: solid;
+}
+.btn-dotted--accent {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-dotted--accent:hover {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.btn-dotted:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease;
+}
+.btn-solid:hover { background: #2A2825; }
+.btn-solid:active { transform: translateY(1px); }
+.btn-solid:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── cards: bordered, 3px state rail ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 120ms ease, background 120ms ease, opacity 120ms ease;
+}
+
+.card.is-pending     { border-left-color: var(--line); opacity: 0.75; }
+.card.is-running {
+  border-left-color: var(--st-running);
+  background: linear-gradient(0deg, var(--st-running-tint), var(--st-running-tint)), var(--surface);
+  box-shadow: 0 1px 4px rgba(184,168,123,0.18), var(--shadow-card);
+}
+.card.is-checkpoint {
+  border-left-color: var(--st-checkpoint);
+  background: linear-gradient(0deg, var(--st-checkpoint-tint), var(--st-checkpoint-tint)), var(--surface);
+}
+.card.is-done {
+  border-left-color: var(--st-done);
+  opacity: 0.85;
+}
+.card.is-error {
+  border-left-color: var(--st-error);
+  background: linear-gradient(0deg, var(--st-error-tint), var(--st-error-tint)), var(--surface);
+}
+
+.card-dark {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 1px 0 rgba(17,17,17,0.04), 0 12px 32px -18px rgba(17,17,17,0.4);
+}
+
+/* connector line between stage cards (Linear A5) */
+.stage-connector {
+  width: 1px;
+  height: 14px;
+  margin: 4px 0 4px 12px; /* aligns with center of 3px rail */
+  background: var(--line);
+}
+.stage-connector.is-done { background: var(--st-done); }
+.stage-connector.is-pending {
+  background: transparent;
+  border-left: 1px dashed var(--line);
+  width: 0;
+}
+
+/* ── status icons ── */
+.status-icon { width: 16px; height: 16px; flex-shrink: 0; }
+.status-icon-pending    { stroke: var(--tertiary); fill: none; stroke-width: 1.5; }
+.status-icon-running    { stroke: var(--st-running); fill: none; stroke-width: 2; transform-origin: center; animation: spin-arc 1.2s linear infinite; }
+.status-icon-checkpoint { fill: var(--st-checkpoint); stroke: var(--st-checkpoint); }
+.status-icon-done       { fill: var(--st-done); stroke: var(--st-done); stroke-width: 1.5; }
+.status-icon-error      { stroke: var(--st-error); fill: none; stroke-width: 2; }
+
+@keyframes spin-arc {
+  to { transform: rotate(360deg); }
+}
+
+/* live pulse dot */
+.running-pulse {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--st-running);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(0.8); }
+}
+
+/* ── log tail — warm dark ── */
+.log-tail {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  line-height: 18px;
+  background: var(--log-bg);
+  color: var(--log-text);
+  border-radius: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 10px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.12) transparent;
+}
+.log-tail .log-line {
+  display: flex;
+  gap: 12px;
+  padding: 0 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.log-tail .log-line:hover { background: rgba(255,255,255,0.04); }
+.log-tail .log-empty { color: var(--log-muted); padding: 0 14px; font-style: italic; }
+
+/* ── inputs ── */
+.field {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  box-shadow: var(--shadow-inset);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+  outline: none;
+}
+.field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint), var(--shadow-inset);
+}
+
+/* artifact prose — readable inside cards */
+.prose {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  max-height: 320px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* small status pill — used inline next to stage label */
+.pill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pill-status.is-running    { color: var(--accent-ink); }
+.pill-status.is-checkpoint { color: var(--st-checkpoint); }
+.pill-status.is-done       { color: var(--st-done); }
+.pill-status.is-error      { color: var(--st-error); }
+
+.divider {
+  height: 1px;
+  background: var(--line);
+}
+
+/* banner (top of page) */
+.banner {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.banner-warn {
+  background: rgba(154,103,0,0.06);
+  border-color: rgba(154,103,0,0.25);
+  color: var(--st-checkpoint);
+}

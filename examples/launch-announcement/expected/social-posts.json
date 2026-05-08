@@ -1,0 +1,17 @@
+[
+  {
+    "platform": "x",
+    "body": "acme-rocket-boots ship April 1. Open firmware, swappable cartridges, telemetry that stays on your laptop. Preorders capped at 500 pairs in batch one.",
+    "hashtags": ["#hardware", "#opensource", "#launch"]
+  },
+  {
+    "platform": "linkedin",
+    "body": "Today we're opening preorders for acme-rocket-boots. Built for tinkerers: sub-second ignition, open-source controller, replaceable cartridges, no cloud telemetry. Batch one is 500 pairs, shipping April 1. The firmware repo goes public the same day.",
+    "hashtags": ["#hardware", "#openhardware", "#productlaunch"]
+  },
+  {
+    "platform": "mastodon",
+    "body": "We made jet boots that don't phone home. Open firmware, swappable cartridges, local-only companion app. Preorders open April 1, 500 pairs in batch one. Repo goes public the same day.",
+    "hashtags": ["#OpenHardware", "#Launch"]
+  }
+]

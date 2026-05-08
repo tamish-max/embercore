@@ -1,0 +1,54 @@
+name: "weekly-newsletter"
+version: "0.1.0"
+description: "Assemble a weekly newsletter MDX from this week's highlights and last week's context."
+agents_used:
+  - "Hestia"
+  - "Athena"
+  - "Apollo"
+  - "Hephaestus"
+
+inputs:
+  - name: "week_of"
+    type: "string"
+    required: true
+    description: "ISO 8601 date for the Monday of the issue's week."
+  - name: "highlights"
+    type: "array<string>"
+    required: true
+    description: "3 to 6 short bullets summarizing the week."
+  - name: "cta"
+    type: "string"
+    required: true
+    description: "One-line call to action for the footer."
+
+checkpoints:
+  - id: "load-prior-issue"
+    agent: "Hestia"
+    action: "load_last_run"
+    depends_on: []
+    outputs:
+      - "artifacts/prior-context.json"
+
+  - id: "outline"
+    agent: "Athena"
+    action: "draft_outline"
+    depends_on:
+      - "load-prior-issue"
+    outputs:
+      - "artifacts/outline.md"
+
+  - id: "write-sections"
+    agent: "Apollo"
+    action: "write_sections"
+    depends_on:
+      - "outline"
+    outputs:
+      - "artifacts/sections.json"
+
+  - id: "assemble"
+    agent: "Hephaestus"
+    action: "assemble_newsletter"
+    depends_on:
+      - "write-sections"
+    outputs:
+      - "expected/newsletter.mdx"
