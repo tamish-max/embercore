@@ -53,6 +53,7 @@ Open [localhost:3000](http://localhost:3000), paste your Anthropic key, drop in 
 | [Agents](agents.md)                  | The five Greek-god agents and what they do |
 | [Architecture](architecture.md)      | System design and component overview       |
 | [MCP Integration](mcp.md)            | Using Embercore as an MCP server           |
+| [Troubleshooting](troubleshooting.md) | Common setup, build, MCP, and runtime fixes |
 | [Contributing](contributing.md)      | How to contribute to the project           |
 | [Development](DEVELOPMENT.md)        | Development setup and workflow             |
 | [Glossary](glossary.md)              | Embercore-specific terminology             |
