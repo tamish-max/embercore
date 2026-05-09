@@ -30,6 +30,8 @@
 
 <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" /></a>
 &nbsp;
+<a href="https://goreportcard.com/report/github.com/embercore-labs/embercore/packages/engine"><img src="https://goreportcard.com/badge/github.com/embercore-labs/embercore/packages/engine" alt="Go Report Card" /></a>
+&nbsp;
 <a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" /></a>
 &nbsp;
 <a href="https://github.com/embercore-labs/embercore/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-E63946?style=for-the-badge" alt="PRs Welcome" /></a>
