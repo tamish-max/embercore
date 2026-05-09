@@ -1,13 +1,36 @@
 name: embercore
+version: 0.1.0
 description: Open-source AI marketing agent toolkit with plan-first workflow, human checkpoints, and BYOK support
-version: 0.2.0
 author: tamish-max
 repository: https://github.com/embercore-labs/embercore
 license: MIT
-runtime: go
+
 startCommand:
   type: stdio
-  command: go
-  args: ["run", "./cmd/embercore-mcp"]
-  env:
-    EMBERCORE_PROVIDER: "${EMBERCORE_PROVIDER}"
+  configSchema:
+    type: object
+    required:
+      - anthropicApiKey
+    properties:
+      anthropicApiKey:
+        type: string
+        description: Anthropic API key used to run embercore's agents.
+        format: password
+      anthropicBaseUrl:
+        type: string
+        description: Optional Anthropic-compatible base URL for proxy or self-hosted setups.
+  commandFunction: |
+    (config) => {
+      const env = {}
+      if (config.anthropicApiKey) {
+        env.ANTHROPIC_API_KEY = config.anthropicApiKey
+      }
+      if (config.anthropicBaseUrl) {
+        env.ANTHROPIC_BASE_URL = config.anthropicBaseUrl
+      }
+      return {
+        command: 'sh',
+        args: ['-lc', 'cd packages/engine && go run .'],
+        env
+      }
+    }
